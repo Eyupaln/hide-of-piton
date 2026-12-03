@@ -42,8 +42,8 @@ KayipPiton/
 - [x] Klasör iskeleti ve autoload'lar (GameState, EventBus, Controls)
 - [x] 12 NPC + 6 telsiz verisi (JSON)
 - [x] Player + NPC + DialogueBox + HUD (giriş bölgesi oynanabilir)
-- [ ] 4 mini oyun şablonu
-- [ ] Telsiz sistemi (zamanlı/olay tetikli mesajlar)
+- [x] 4 mini oyun şablonu (quiz, matching, click_find, choice) + `MiniGames`
+- [x] Smoke test: `tests/smoke_test.tscn` (12 JSON + 4 mini oyun)
 - [ ] Defter UI (12 satırlık ipucu listesi)
 - [ ] Bölgeler arası geçiş + final seçimi
 

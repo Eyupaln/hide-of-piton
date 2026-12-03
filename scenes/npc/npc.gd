@@ -13,6 +13,7 @@ var data: Dictionary = {}
 var _player_near := false
 var _gave_clue := false
 var _cooldown := 0.0
+var _busy := false
 
 @onready var bubble: Label = $Bubble
 
@@ -58,7 +59,7 @@ func _physics_process(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
 	if not _player_near:
 		return
-	if GameState.ui_blocking or _cooldown > 0.0:
+	if GameState.ui_blocking or _cooldown > 0.0 or _busy:
 		return
 	if Input.is_action_just_pressed("interact"):
 		speak()
@@ -75,6 +76,36 @@ func speak() -> void:
 func on_dialogue_finished() -> void:
 	# Aynı E basışının diyalogu yeniden açmasını engelle
 	_cooldown = 0.25
+	if _gave_clue or _busy:
+		return
+	_run_minigame()
+
+
+## JSON'daki mini oyunu açar, kazanılırsa ipucunu verir.
+## Mini oyun yoksa ya da açılamazsa GDD'deki yedek davranış: ipucu doğrudan verilir.
+func _run_minigame() -> void:
+	_busy = true
+	var path := str(data.get("minigame", ""))
+	var success := true
+
+	if path != "" and ResourceLoader.exists(path):
+		var mg_data: Dictionary = data.get("minigame_data", {})
+		var mg = MiniGames.spawn(path, mg_data)
+		if mg != null:
+			success = await mg.finished
+
+	_busy = false
+	if success:
+		_grant_clue()
+	else:
+		_cooldown = 0.5
+		var box := get_tree().get_first_node_in_group("dialogue_box")
+		if box:
+			box.start(self, str(data.get("name", fallback_name)),
+				["Görevi tamamlamadan ipucu veremem."])
+
+
+func _grant_clue() -> void:
 	if _gave_clue:
 		return
 	var clue := str(data.get("clue", ""))
@@ -82,13 +113,10 @@ func on_dialogue_finished() -> void:
 		return
 
 	_gave_clue = true
-	GameState.add_clue(
-		str(data.get("id", name)),
-		clue,
-		bool(data.get("is_red_herring", false))
-	)
+	var is_red := bool(data.get("is_red_herring", false))
+	GameState.add_clue(str(data.get("id", name)), clue, is_red)
 
 	var box := get_tree().get_first_node_in_group("dialogue_box")
 	if box:
-		var suffix := " (şüpheli...)" if bool(data.get("is_red_herring", false)) else ""
+		var suffix := " (şüpheli...)" if is_red else ""
 		box.start(self, "Defter", ["Deftere yazıldı: " + clue + suffix])

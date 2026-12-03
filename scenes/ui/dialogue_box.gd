@@ -52,7 +52,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _active:
 		return
 	var advance := event.is_action_pressed("interact")
-	if event is InputEventMouseButton and event.pressed:
+	var mb := event as InputEventMouseButton
+	if mb != null and mb.pressed:
 		advance = true
 	if advance:
 		_advance()

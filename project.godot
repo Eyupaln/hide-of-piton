@@ -24,6 +24,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 GameState="*res://autoload/game_state.gd"
 EventBus="*res://autoload/event_bus.gd"
 Controls="*res://autoload/controls.gd"
+MiniGames="*res://autoload/mini_games.gd"
 
 [display]
 

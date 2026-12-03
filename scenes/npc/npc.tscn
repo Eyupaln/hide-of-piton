@@ -8,19 +8,15 @@ radius = 22.0
 [node name="NPC" type="Area2D"]
 script = ExtResource("1_npc")
 
-[node name="Body" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-6, -4, 6, -4, 6, 9, -6, 9)
-color = Color(0.8, 0.36, 0.35, 1)
-
-[node name="Head" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-5, -14, 5, -14, 5, -5, -5, -5)
-color = Color(0.93, 0.76, 0.6, 1)
+[node name="Anim" type="AnimatedSprite2D" parent="."]
+offset = Vector2(0, -12)
 
 [node name="Bubble" type="Label" parent="."]
 offset_left = -4.0
-offset_top = -38.0
+offset_top = -42.0
 offset_right = 24.0
-offset_bottom = -20.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 12
 text = "E"
 visible = false
 

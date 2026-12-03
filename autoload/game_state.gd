@@ -67,3 +67,4 @@ func reset() -> void:
 	talked_to.clear()
 	guesses_left = MAX_GUESSES
 	backyard_unlocked = false
+	ui_blocking = false

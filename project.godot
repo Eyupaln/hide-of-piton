@@ -25,6 +25,7 @@ GameState="*res://autoload/game_state.gd"
 EventBus="*res://autoload/event_bus.gd"
 Controls="*res://autoload/controls.gd"
 MiniGames="*res://autoload/mini_games.gd"
+Radio="*res://autoload/radio.gd"
 
 [display]
 

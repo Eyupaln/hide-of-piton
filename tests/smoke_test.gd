@@ -12,6 +12,8 @@ func _ready() -> void:
 	await _check_npc_data()
 	await _check_minigames()
 	await _check_quiz_success()
+	await _check_characters()
+	await _check_ui()
 
 	print("\n=== SMOKE %s (%d hata) ===" % ["OK" if failures == 0 else "FAIL", failures])
 	get_tree().quit(0 if failures == 0 else 1)
@@ -89,3 +91,49 @@ func _check_quiz_success() -> void:
 		_fail("Quiz doğru cevapta finished(true) göndermedi")
 	if GameState.ui_blocking:
 		_fail("Mini oyun kapandıktan sonra ui_blocking açık kaldı")
+
+
+func _check_characters() -> void:
+	var ids: Array[String] = ["player"]
+	for i in range(1, 13):
+		ids.append("npc_%02d" % i)
+
+	var anims := [
+		"idle_down", "walk_down", "idle_right", "walk_right",
+		"idle_up", "walk_up", "idle_left", "walk_left",
+	]
+	for id in ids:
+		var path := "res://art/characters/%s_frames.tres" % id
+		if not ResourceLoader.exists(path):
+			_fail("Karakter frames yok: %s" % path)
+			continue
+		var sf: SpriteFrames = load(path)
+		if sf.get_animation_names().size() != 8:
+			_fail("%s: 8 animasyon bekleniyordu, %d bulundu" % [id, sf.get_animation_names().size()])
+		for anim in anims:
+			if not sf.has_animation(anim):
+				_fail("%s: %s animasyonu yok" % [id, anim])
+			elif sf.get_frame_count(anim) != 4:
+				_fail("%s/%s: 4 kare bekleniyordu" % [id, anim])
+
+
+func _check_ui() -> void:
+	var ui = load("res://scenes/ui/game_ui.tscn").instantiate()
+	add_child(ui)
+	await get_tree().process_frame
+
+	var journal = get_tree().get_first_node_in_group("journal")
+	if journal == null:
+		_fail("Journal grubu yok")
+	else:
+		journal.open()
+		await get_tree().process_frame
+		if not journal._open:
+			_fail("Defter açılmadı")
+		journal.close()
+
+	if get_tree().get_first_node_in_group("dialogue_box") == null:
+		_fail("DialogueBox grubu yok")
+
+	ui.queue_free()
+	await get_tree().process_frame

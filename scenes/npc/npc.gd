@@ -1,10 +1,8 @@
 extends Area2D
 
 ## JSON'dan beslenen NPC. Oyuncu yaklaşınca "E" balonu çıkar,
-## E'ye basınca DialogueBox açılır. Diyalog bitince ipucu deftere yazılır.
-##
-## Mini oyun henüz bağlı değil; GDD'deki yedek davranış uygulanıyor:
-## hata/mini oyun yoksa NPC ipucunu doğrudan verir.
+## E'ye basınca DialogueBox açılır. Diyalog bitince mini oyun açılır,
+## kazanılırsa ipucu deftere yazılır.
 
 @export_file("*.json") var data_path: String = ""
 @export var fallback_name: String = "NPC"
@@ -16,6 +14,7 @@ var _cooldown := 0.0
 var _busy := false
 
 @onready var bubble: Label = $Bubble
+@onready var anim: AnimatedSprite2D = $Anim
 
 
 func _ready() -> void:
@@ -26,8 +25,17 @@ func _ready() -> void:
 	if data.is_empty():
 		data = {"id": name, "name": fallback_name, "dialogue": ["..."], "clue": ""}
 
+	_load_frames()
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+
+
+func _load_frames() -> void:
+	var id := str(data.get("id", ""))
+	var path := "res://art/characters/%s_frames.tres" % id
+	if ResourceLoader.exists(path):
+		anim.sprite_frames = load(path)
+		anim.play("idle_down")
 
 
 func _load_json() -> void:
@@ -47,6 +55,17 @@ func _on_body_entered(body: Node) -> void:
 		_player_near = true
 		bubble.text = "E"
 		bubble.show()
+		_face_towards(body)
+
+
+func _face_towards(body: Node2D) -> void:
+	var d := body.global_position - global_position
+	var facing := "down"
+	if absf(d.x) > absf(d.y):
+		facing = "right" if d.x > 0.0 else "left"
+	else:
+		facing = "down" if d.y > 0.0 else "up"
+	anim.play("idle_" + facing)
 
 
 func _on_body_exited(body: Node) -> void:

@@ -1,43 +1,45 @@
 # assets/
 
 Hazır asset paketleri buraya çıkarılır. **Her paket kendi lisansıyla gelir.**
+Bu klasör git'e eklenmez (`assets/sunnyside/` .gitignore içinde) ve Godot
+tarafından taranmaz (`assets/sunnyside/.gdignore`).
 
-## İndirilmesi planlanan
+## Sunnyside World (danieldiggle)
 
-### Sunnyside World (danieldiggle) — öncelikli
 https://danieldiggle.itch.io/sunnyside
 
-Şu iki dosya gerekli:
-- `Sunnyside_World_ASSET_PACK_V2.1.zip`
-- `Sunnyside World - Human - 4,6,8 way movement - BETA`
-
-Buraya çıkar: `assets/sunnyside/`
-
-| Not | Değer |
+| Dosya | İçerik |
 | --- | --- |
-| Kare ölçüsü | 16×16 (ekranda 3× büyütme → 48 px) |
-| 4 yön | Ayrı "4,6,8 way movement" beta paketinde |
-| Ana paket karakterleri | Yalnız L/R (flip ile sol) |
-| Lisans | Ticari ✅, değiştir ✅, yeniden satış ❌, NFT ❌, AI eğitimi ❌ |
+| `Sunnyside_World_ASSET_PACK_V2.1.zip` | 16x16 tileset, dekor, UI, yan görünüm karakterler |
+| `Sunnyside_Human_4-6-8way_BETA.zip` | **aslında `.aseprite`**: 310 kare, S/SE/NE/N yönleri |
+
+> İkinci dosya zip değil Aseprite kaynağıdır; uzantısı olmadığı için `.zip`
+> adıyla inmiş olabilir. `tools/aseprite_export.py` ve
+> `tools/build_character_sheets.py` bu dosyayı doğrudan okur.
+
+Lisans: ticari kullanım ✅, değiştirme ✅, yeniden satış ❌, NFT ❌, AI eğitimi ❌.
+
+## Üretilen karakterler
+
+`tools/build_character_sheets.py` → `art/characters/`
+
+| Dosya | İçerik |
+| --- | --- |
+| `<id>_walk.png` | 4 yön x 4 kare, 24x24 |
+| `<id>_idle.png` | 4 yön x 4 kare, 24x24 |
+| `<id>_frames.tres` | Godot SpriteFrames (walk/idle_down/right/up/left) |
+
+13 karakter: `player` + `npc_01..npc_12`. Aynı gövdeden ten, gömlek ve saç
+rengi değiştirilerek üretilir; saç modeli kaynak dosyada 4 yön için tek
+("bowl hair") olduğundan tüm karakterler aynı saç kesimini kullanır.
 
 ## Klasör kuralı
 
 ```
 assets/
-  sunnyside/          16x16 karakter + tileset
+  sunnyside/          ham paket (git dışı, Godot dışı)
   ui/                 buton, ikon, font
   audio/              müzik, SFX
 ```
 
-Oyun kodu asset'lere **doğrudan göreli yol** ile erişir: `res://assets/sunnyside/...`
-
-## Doğrulama
-
-Paket indirildikten sonra kare sayılarını ve yön sırasını betikle doğrula:
-
-```powershell
-..\..\krita-mcp\.venv\Scripts\python.exe ..\..\krita-mcp\tools\sprite_tool.py sheet <klasor> out.png
-```
-
-(`sprite_tool.py` şu an 4×4 varsayıyor; Sunnyside 4/8 yönlü sheet'lerinde
-satır-sütun sayısını `--rows/--cols` ile vermen gerekir.)
+Oyun kodu yalnızca `res://art/characters/...` gibi **üretilmiş** dosyalara bağlanır.

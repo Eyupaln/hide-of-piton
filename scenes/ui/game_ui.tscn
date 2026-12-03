@@ -1,0 +1,19 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="2_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/ui/radio_panel.tscn" id="3_radio"]
+[ext_resource type="PackedScene" path="res://scenes/ui/journal.tscn" id="4_journal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="5_over"]
+
+[node name="GameUI" type="Node"]
+
+[node name="HUD" parent="." instance=ExtResource("1_hud")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("2_dialogue")]
+
+[node name="RadioPanel" parent="." instance=ExtResource("3_radio")]
+
+[node name="Journal" parent="." instance=ExtResource("4_journal")]
+
+[node name="GameOver" parent="." instance=ExtResource("5_over")]

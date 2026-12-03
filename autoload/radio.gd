@@ -1,0 +1,82 @@
+extends Node
+
+## Telsiz sistemi: data/radio_T*.json dosyalarını yükler, tetikleyicilere
+## göre mesajları sıraya koyar ve EventBus.radio_message ile yayınlar.
+##
+## Tetikleyiciler: game_start, clue_2 ... clue_6, backyard_unlocked, game_won
+
+const DELAY_BETWEEN := 3.2
+const START_DELAY := 1.2
+
+var _by_trigger: Dictionary = {}   # trigger -> Array[Dictionary]
+var _played: Dictionary = {}       # radio id -> true
+var _queue: Array[Dictionary] = []
+var _busy := false
+
+
+func _ready() -> void:
+	_load_all()
+	EventBus.clue_found.connect(_on_clue_found)
+	EventBus.backyard_unlocked.connect(func() -> void: fire("backyard_unlocked"))
+	EventBus.game_won.connect(func() -> void: fire("game_won"))
+
+
+func _load_all() -> void:
+	var dir := DirAccess.open("res://data")
+	if dir == null:
+		push_error("data/ klasörü açılamadı")
+		return
+	dir.list_dir_begin()
+	var file_name := dir.get_next()
+	while file_name != "":
+		if file_name.begins_with("radio_") and file_name.ends_with(".json"):
+			var f := FileAccess.open("res://data/" + file_name, FileAccess.READ)
+			if f:
+				var parsed = JSON.parse_string(f.get_as_text())
+				if parsed is Dictionary:
+					var trigger := str(parsed.get("trigger", ""))
+					if not _by_trigger.has(trigger):
+						_by_trigger[trigger] = []
+					_by_trigger[trigger].append(parsed)
+		file_name = dir.get_next()
+	dir.list_dir_end()
+
+
+## Bir tetikleyiciyi çalıştırır. Aynı telsiz kaydı iki kez çalmaz.
+func fire(trigger: String) -> void:
+	if not _by_trigger.has(trigger):
+		return
+	for msg in _by_trigger[trigger]:
+		var id := str(msg.get("id", ""))
+		if _played.get(id, false):
+			continue
+		_played[id] = true
+		for line in msg.get("messages", []):
+			_queue.append({
+				"speaker": str(msg.get("speaker", "Telsiz")),
+				"text": str(line),
+			})
+	_pump()
+
+
+func _on_clue_found(_npc_id: String, _clue: String) -> void:
+	fire("clue_%d" % GameState.true_clue_count())
+
+
+func _pump() -> void:
+	if _busy:
+		return
+	_busy = true
+	await get_tree().create_timer(START_DELAY).timeout
+	while not _queue.is_empty():
+		var item: Dictionary = _queue.pop_front()
+		EventBus.radio_message.emit(item["speaker"], item["text"])
+		await get_tree().create_timer(DELAY_BETWEEN).timeout
+	_busy = false
+
+
+## Yeniden başlatmada tüm mesajlar tekrar çalabilsin.
+func reset() -> void:
+	_played.clear()
+	_queue.clear()
+	_busy = false

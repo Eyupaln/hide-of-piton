@@ -1,0 +1,11 @@
+{
+  "id": "radio_T1",
+  "speaker": "Şef",
+  "role": "Merkez",
+  "trigger": "game_start",
+  "messages": [
+    "Dedektif, Zeytin bu sabah 09:00'da kayboldu.",
+    "Ekip bölgelere dağıldı. Defterini aç, ipuçlarını yaz.",
+    "5 sağlam ipucu bulmadan arka bahçe kapısı açılmaz."
+  ]
+}

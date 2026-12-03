@@ -1,0 +1,20 @@
+{
+  "id": "npc_05",
+  "name": "Turist Fotoğrafçı",
+  "zone": "animals",
+  "is_red_herring": true,
+  "dialogue": [
+    "Bu karelerden birinde bir iz var, ama emin değilim.",
+    "Farkı bulursan sana hangi fotoğraf olduğunu söylerim."
+  ],
+  "minigame": "res://minigames/click_find.tscn",
+  "clue": "Eski bir deri izi var; yılan kuzeye, kaya havuzuna gitmiş olmalı.",
+  "minigame_data": {
+    "prompt": "Fotoğraftaki kırık çiti bul.",
+    "target": [
+      0.72,
+      0.41
+    ],
+    "image_hint": "kafesler, çit, kaya havuzu, gölge"
+  }
+}

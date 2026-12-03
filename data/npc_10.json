@@ -1,0 +1,22 @@
+{
+  "id": "npc_10",
+  "name": "Hediyelik Eşya Satıcısı",
+  "zone": "entrance",
+  "is_red_herring": true,
+  "dialogue": [
+    "Yılan havuzda yüzüyordu, kendi gözümle gördüm!",
+    "Önce benimle pazarlık yap, sonra anlatırım."
+  ],
+  "minigame": "res://minigames/quiz.tscn",
+  "clue": "Piton havuza düştü, orada yüzüyor.",
+  "minigame_data": {
+    "question": "200 TL'lik ürüne %25 indirim yapılırsa fiyat kaç TL olur?",
+    "options": [
+      "125 TL",
+      "150 TL",
+      "160 TL",
+      "175 TL"
+    ],
+    "correct": 1
+  }
+}

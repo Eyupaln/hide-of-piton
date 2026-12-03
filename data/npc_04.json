@@ -1,0 +1,29 @@
+{
+  "id": "npc_04",
+  "name": "Çocuk",
+  "zone": "cafe",
+  "is_red_herring": false,
+  "dialogue": [
+    "Ben yılanı gördüm! Ama annem inanmıyor.",
+    "Kartları eşleştirirsen sana tam nerede olduğunu söylerim."
+  ],
+  "minigame": "res://minigames/matching.tscn",
+  "clue": "Yılan çalıların arkasında kayboldu, sonra uzun bir iz bıraktı.",
+  "minigame_data": {
+    "prompt": "Hafıza kartlarını eşleştir.",
+    "pairs": [
+      [
+        "Piton",
+        "Sürüngen"
+      ],
+      [
+        "Kafes",
+        "Kilit"
+      ],
+      [
+        "Sera",
+        "Sıcak"
+      ]
+    ]
+  }
+}

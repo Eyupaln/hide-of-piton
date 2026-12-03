@@ -1,0 +1,20 @@
+{
+  "id": "npc_09",
+  "name": "Bahçıvan",
+  "zone": "backyard",
+  "is_red_herring": false,
+  "dialogue": [
+    "Bu sabah çalıların biri yerinden oynamış.",
+    "Hangisi olduğunu bulursan sana yönünü söylerim."
+  ],
+  "minigame": "res://minigames/click_find.tscn",
+  "clue": "Sarsılan çalı sera yolunun tam üstünde; oradan geçmiş.",
+  "minigame_data": {
+    "prompt": "Sarsılmış çalıyı işaretle.",
+    "target": [
+      0.34,
+      0.62
+    ],
+    "image_hint": "çalılar, sera kapısı, taş yol"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "radio_T2",
+  "speaker": "İzci",
+  "role": "İz takibi",
+  "trigger": "clue_3",
+  "messages": [
+    "Toprakta taze bir iz var... galiba güneye gidiyor.",
+    "Yok yok, yanlış okumuşum. Doğuya bak."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "npc_01",
+  "name": "Bilet Gişesi",
+  "zone": "entrance",
+  "is_red_herring": false,
+  "dialogue": [
+    "Hoş geldin dedektif. Bu sabah her şey normaldi...",
+    "Bilet kayıtlarına bakmamı istersen, önce bir el at."
+  ],
+  "minigame": "res://minigames/matching.tscn",
+  "clue": "Sabah 9'dan önce 12 kişi girmiş; çıkışta kimse piton taşımamış.",
+  "minigame_data": {
+    "prompt": "Bilet numaralarını türleriyle eşleştir.",
+    "pairs": [
+      [
+        "A-104",
+        "Aile"
+      ],
+      [
+        "B-207",
+        "Öğrenci"
+      ],
+      [
+        "C-315",
+        "Grup"
+      ]
+    ]
+  }
+}

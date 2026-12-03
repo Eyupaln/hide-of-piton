@@ -1,0 +1,10 @@
+{
+  "id": "radio_T4",
+  "speaker": "Güvenlik",
+  "role": "Kamera",
+  "trigger": "clue_4",
+  "messages": [
+    "Kamera kaydında 09:12'de bir gölge var.",
+    "Gölge sürüngenler tarafından çıkıp kuzeye dönüyor."
+  ]
+}

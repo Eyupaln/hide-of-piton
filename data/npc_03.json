@@ -1,0 +1,22 @@
+{
+  "id": "npc_03",
+  "name": "Simitçi",
+  "zone": "cafe",
+  "is_red_herring": false,
+  "dialogue": [
+    "Sabah bir çocuk koşarak geçti, elinde bir şey vardı.",
+    "Para üstünü doğru verirsen, ne gördüğünü anlatırım."
+  ],
+  "minigame": "res://minigames/quiz.tscn",
+  "clue": "Bir çocuk sabah sürüngenler tarafına koşarken bir şey görmüş.",
+  "minigame_data": {
+    "question": "Simit 8 TL. Müşteri 50 TL verdi. Para üstü kaç TL?",
+    "options": [
+      "38 TL",
+      "40 TL",
+      "42 TL",
+      "48 TL"
+    ],
+    "correct": 2
+  }
+}

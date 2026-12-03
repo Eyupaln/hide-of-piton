@@ -1,0 +1,10 @@
+{
+  "id": "radio_T5",
+  "speaker": "Bakıcı",
+  "role": "Alışkanlık",
+  "trigger": "clue_5",
+  "messages": [
+    "Zeytin öğleden sonraları hep uyur.",
+    "Sıcak bir köşe bulduysa, kımıldatmadan yatar."
+  ]
+}

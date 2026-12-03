@@ -1,0 +1,11 @@
+{
+  "id": "radio_T6",
+  "speaker": "Stajyer",
+  "role": "Stajyer",
+  "trigger": "clue_6",
+  "messages": [
+    "Şey... kafesin kilidiyle oynuyordum, ama kapattım.",
+    "Galiba kapattım. Tam kapatmamış olabilirim.",
+    "Seranın kilidi de bozuktu, yani... oraya girebilir mi?"
+  ]
+}

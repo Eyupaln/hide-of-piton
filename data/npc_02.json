@@ -1,0 +1,22 @@
+{
+  "id": "npc_02",
+  "name": "Dondurmacı",
+  "zone": "entrance",
+  "is_red_herring": true,
+  "dialogue": [
+    "Piton mı? Ben onu kafede gördüm, yemin ederim!",
+    "Kanıt mı? Önce doğru siparişi hazırla, ondan sonra konuşuruz."
+  ],
+  "minigame": "res://minigames/quiz.tscn",
+  "clue": "Yılan kafeye gitti, orada bir masanın altında saklanıyor.",
+  "minigame_data": {
+    "question": "3 külah (25 TL) ve 1 su (10 TL) alan müşteri kaç TL öder?",
+    "options": [
+      "75 TL",
+      "85 TL",
+      "95 TL",
+      "65 TL"
+    ],
+    "correct": 1
+  }
+}

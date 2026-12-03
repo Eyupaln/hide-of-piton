@@ -1,0 +1,124 @@
+{
+  "npcs": [
+    {
+      "id": "npc_01",
+      "name": "Bilet Gişesi",
+      "zone": "entrance",
+      "red_herring": false
+    },
+    {
+      "id": "npc_02",
+      "name": "Dondurmacı",
+      "zone": "entrance",
+      "red_herring": true
+    },
+    {
+      "id": "npc_03",
+      "name": "Simitçi",
+      "zone": "cafe",
+      "red_herring": false
+    },
+    {
+      "id": "npc_04",
+      "name": "Çocuk",
+      "zone": "cafe",
+      "red_herring": false
+    },
+    {
+      "id": "npc_05",
+      "name": "Turist Fotoğrafçı",
+      "zone": "animals",
+      "red_herring": true
+    },
+    {
+      "id": "npc_06",
+      "name": "Yaşlı Bakıcı",
+      "zone": "animals",
+      "red_herring": false
+    },
+    {
+      "id": "npc_07",
+      "name": "Kafe Garsonu",
+      "zone": "cafe",
+      "red_herring": true
+    },
+    {
+      "id": "npc_08",
+      "name": "Güvenlik Amiri",
+      "zone": "animals",
+      "red_herring": false
+    },
+    {
+      "id": "npc_09",
+      "name": "Bahçıvan",
+      "zone": "backyard",
+      "red_herring": false
+    },
+    {
+      "id": "npc_10",
+      "name": "Hediyelik Eşya Satıcısı",
+      "zone": "entrance",
+      "red_herring": true
+    },
+    {
+      "id": "npc_11",
+      "name": "Sokak Sanatçısı",
+      "zone": "backyard",
+      "red_herring": false
+    },
+    {
+      "id": "npc_12",
+      "name": "Şüpheli Ziyaretçi",
+      "zone": "backyard",
+      "red_herring": false
+    }
+  ],
+  "radio": [
+    {
+      "id": "radio_T1",
+      "speaker": "Şef"
+    },
+    {
+      "id": "radio_T2",
+      "speaker": "İzci"
+    },
+    {
+      "id": "radio_T3",
+      "speaker": "Veteriner"
+    },
+    {
+      "id": "radio_T4",
+      "speaker": "Güvenlik"
+    },
+    {
+      "id": "radio_T5",
+      "speaker": "Bakıcı"
+    },
+    {
+      "id": "radio_T6",
+      "speaker": "Stajyer"
+    }
+  ],
+  "zones": {
+    "entrance": [
+      "npc_01",
+      "npc_02",
+      "npc_10"
+    ],
+    "cafe": [
+      "npc_03",
+      "npc_04",
+      "npc_07"
+    ],
+    "animals": [
+      "npc_05",
+      "npc_06",
+      "npc_08"
+    ],
+    "backyard": [
+      "npc_09",
+      "npc_11",
+      "npc_12"
+    ]
+  }
+}

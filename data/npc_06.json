@@ -1,0 +1,30 @@
+{
+  "id": "npc_06",
+  "name": "Yaşlı Bakıcı",
+  "zone": "animals",
+  "is_red_herring": false,
+  "dialogue": [
+    "Zeytin'i çocukluğundan beri tanırım.",
+    "Yardım edersen sana iz hakkında bir şey söylerim."
+  ],
+  "minigame": "res://minigames/matching.tscn",
+  "clue": "İz arka bahçeye doğru gidiyor; toprak orada hâlâ nemli.",
+  "minigame_data": {
+    "prompt": "İz listesindeki indeksleri zeminlerle eşleştir.",
+    "pairs": [
+      [
+        "izler[0]",
+        "kum"
+      ],
+      [
+        "izler[1]",
+        "çamur"
+      ],
+      [
+        "izler[2]",
+        "sera"
+      ]
+    ],
+    "python": "izler = [\"kum\", \"çamur\", \"sera\"]\nprint(len(izler))"
+  }
+}

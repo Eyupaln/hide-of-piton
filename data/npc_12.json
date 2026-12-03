@@ -1,0 +1,21 @@
+{
+  "id": "npc_12",
+  "name": "Şüpheli Ziyaretçi",
+  "zone": "backyard",
+  "is_red_herring": false,
+  "dialogue": [
+    "Bana şüpheli diyorlar, oysa sadece fotoğrafçıyım.",
+    "Bana inanıp inanmadığını söyle, sana bir şey göstereceğim."
+  ],
+  "minigame": "res://minigames/choice.tscn",
+  "clue": "Kilit ipucu: sera sıcak ve nemli; piton kesinlikle orada uyuyor.",
+  "minigame_data": {
+    "prompt": "Adamın ifadesindeki tek tutarsızlığı yakala.",
+    "options": [
+      "Sabah 9'da girişteydi.",
+      "Yılanı hiç görmedi.",
+      "Seraya hiç girmedi, ama sera kapısı hâlâ ıslak."
+    ],
+    "correct": 2
+  }
+}

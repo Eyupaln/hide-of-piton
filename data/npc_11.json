@@ -1,0 +1,21 @@
+{
+  "id": "npc_11",
+  "name": "Sokak Sanatçısı",
+  "zone": "backyard",
+  "is_red_herring": false,
+  "dialogue": [
+    "Şüpheli görünen biri vardı, ama sanatçıyım; yanılabilirim.",
+    "Doğru soruyu seçersen gerçekten ne gördüğümü anlatırım."
+  ],
+  "minigame": "res://minigames/choice.tscn",
+  "clue": "Uzun paltolu biri sabah arka bahçede dolaşıyordu, elinde kamera vardı.",
+  "minigame_data": {
+    "prompt": "Onu en iyi hangi soruyla tarif ettirebilirsin?",
+    "options": [
+      "Ne renk ayakkabı giyiyordu?",
+      "Elinde ne vardı?",
+      "Kaç yaşındaydı?"
+    ],
+    "correct": 1
+  }
+}

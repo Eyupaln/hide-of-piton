@@ -1,0 +1,23 @@
+{
+  "id": "npc_07",
+  "name": "Kafe Garsonu",
+  "zone": "cafe",
+  "is_red_herring": true,
+  "dialogue": [
+    "Yılan mutfağa girdi, tabaklar devrildi!",
+    "Sipariş döngüsünü çözersen detay veririm."
+  ],
+  "minigame": "res://minigames/quiz.tscn",
+  "clue": "Piton mutfağa girdi, buzdolabının arkasında saklanıyor.",
+  "minigame_data": {
+    "question": "for i in range(3): print(i) — ekrana ne yazar?",
+    "options": [
+      "1 2 3",
+      "0 1 2",
+      "0 1 2 3",
+      "3"
+    ],
+    "correct": 1,
+    "python": "for i in range(3):\n    print(i)"
+  }
+}

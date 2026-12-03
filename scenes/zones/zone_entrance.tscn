@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[node name="ZoneEntrance" type="Node2D"]
+
+[node name="Placeholder" type="Label" parent="."]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 400.0
+offset_bottom = 32.0
+text = "Bolge 1 - Giris (yer tutucu sahne)"

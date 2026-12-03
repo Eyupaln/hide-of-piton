@@ -39,11 +39,13 @@ KayipPiton/
 
 ## Durum
 
-- [x] Klasör iskeleti ve autoload'lar
+- [x] Klasör iskeleti ve autoload'lar (GameState, EventBus, Controls)
 - [x] 12 NPC + 6 telsiz verisi (JSON)
-- [ ] Player + NPC + DialogueBox sahneleri
+- [x] Player + NPC + DialogueBox + HUD (giriş bölgesi oynanabilir)
 - [ ] 4 mini oyun şablonu
-- [ ] Telsiz sistemi ve defter UI
+- [ ] Telsiz sistemi (zamanlı/olay tetikli mesajlar)
+- [ ] Defter UI (12 satırlık ipucu listesi)
+- [ ] Bölgeler arası geçiş + final seçimi
 
 ## Lisans / kaynaklar
 

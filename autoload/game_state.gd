@@ -14,6 +14,9 @@ var talked_to: Array[String] = []
 var guesses_left: int = MAX_GUESSES
 var backyard_unlocked := false
 
+## Diyalog/mini oyun açıkken oyuncu hareket etmesin diye UI tarafından set edilir.
+var ui_blocking := false
+
 var correct_location := "sera"
 var locations := ["sera", "kafe_arkasi", "kaya_havuzu"]
 

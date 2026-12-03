@@ -1,19 +1,29 @@
 ; Engine configuration file.
-; Godot 4.x — Kayıp Piton: Hayvanat Bahçesi Dedektifi
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
 config/name="Kayıp Piton: Hayvanat Bahçesi Dedektifi"
 config/description="Top-down 2D dedektif oyunu. Hayvanat bahçesinden kaçan pitonu bul."
 run/main_scene="res://scenes/zones/zone_entrance.tscn"
-config/features=PackedStringArray("4.4", "GL Compatibility")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
 GameState="*res://autoload/game_state.gd"
 EventBus="*res://autoload/event_bus.gd"
+Controls="*res://autoload/controls.gd"
 
 [display]
 
@@ -22,7 +32,6 @@ window/size/viewport_height=270
 window/size/window_width_override=1440
 window/size/window_height_override=810
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
 
 [rendering]
 

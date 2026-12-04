@@ -1,30 +1,51 @@
 {
   "id": "npc_06",
-  "name": "Yaşlı Bakıcı",
+  "name": "Ertuğrul",
+  "role": "Yaşlı Bakıcı",
   "zone": "animals",
   "is_red_herring": false,
   "dialogue": [
     "Zeytin'i çocukluğundan beri tanırım.",
-    "Yardım edersen sana iz hakkında bir şey söylerim."
+    "İz listemi güncelliyorum; listeyi doğru okursan sana izin yönünü söylerim."
   ],
-  "minigame": "res://minigames/matching.tscn",
+  "minigame": "res://minigames/quiz.tscn",
   "clue": "İz arka bahçeye doğru gidiyor; toprak orada hâlâ nemli.",
   "minigame_data": {
-    "prompt": "İz listesindeki indeksleri zeminlerle eşleştir.",
-    "pairs": [
-      [
-        "izler[0]",
-        "kum"
-      ],
-      [
-        "izler[1]",
-        "çamur"
-      ],
-      [
-        "izler[2]",
-        "sera"
-      ]
-    ],
-    "python": "izler = [\"kum\", \"çamur\", \"sera\"]\nprint(len(izler))"
+    "topic": "Listelerde ekleme, silme, değiştirme",
+    "questions": [
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "izler = [\"kum\", \"çamur\"]\nizler.append(\"sera\")\nprint(len(izler))",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "sera"
+        ],
+        "correct": 1,
+        "hint": "append() listenin sonuna bir eleman ekler. len() kaç eleman olduğunu sayar.",
+        "explain": "Liste 2 elemanlıydı; append ile 3 oldu.",
+        "check": "output"
+      },
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "izler = [\"kum\", \"çamur\", \"sera\"]\nizler.remove(\"kum\")\nizler[0] = \"taş\"\nprint(izler)",
+        "options": [
+          "['taş', 'sera']",
+          "['kum', 'taş', 'sera']",
+          "['taş', 'çamur', 'sera']",
+          "['sera']"
+        ],
+        "correct": 0,
+        "hint": "remove() silince kalan elemanlar sola kayar; sonra [0] kim olur?",
+        "explain": "\"kum\" silinince liste ['çamur', 'sera'] olur; [0] = \"taş\" ilk elemanı değiştirir.",
+        "check": "output"
+      }
+    ]
+  },
+  "after": "İzleri takip et evlat.",
+  "refutes": {
+    "npc": "npc_05",
+    "text": "O deri izi eski: Zeytin geçen hafta deri değiştirdi, iz o günden kalma."
   }
 }

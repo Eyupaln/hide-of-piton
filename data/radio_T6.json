@@ -1,11 +1,27 @@
 {
   "id": "radio_T6",
-  "speaker": "Stajyer",
+  "speaker": "Bilal",
   "role": "Stajyer",
-  "trigger": "clue_6",
+  "trigger": "clue_4",
   "messages": [
     "Şey... kafesin kilidiyle oynuyordum, ama kapattım.",
     "Galiba kapattım. Tam kapatmamış olabilirim.",
     "Seranın kilidi de bozuktu, yani... oraya girebilir mi?"
-  ]
+  ],
+  "field": {
+    "zone": "cafe",
+    "pos": [
+      520,
+      360
+    ],
+    "before": [
+      "Ben mi? Hiç... kafede çay içiyordum sadece.",
+      "Kafes mi? Hangi kafes? Ben bir şey bilmiyorum."
+    ],
+    "after": [
+      "Telsizde söyledim ya... kilitle oynuyordum.",
+      "Tam kapatmamış olabilirim. Şefe söyleme, olur mu?",
+      "Seranın kilidi de bozuktu, onu da unutma."
+    ]
+  }
 }

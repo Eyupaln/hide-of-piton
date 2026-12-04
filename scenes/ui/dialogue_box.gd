@@ -1,7 +1,8 @@
 extends CanvasLayer
 
 ## JSON'dan gelen satırları daktilo efektiyle gösterir.
-## E / Boşluk / Enter / tıklama ile ilerler.
+## E / Boşluk / Enter / tıklama ile ilerler. Esc konuşmayı keser
+## (mini oyun açılmaz; NPC'ye tekrar E ile dönülür).
 
 const CPS := 45.0
 
@@ -32,11 +33,16 @@ func start(npc: Node, speaker: String, lines: Array) -> void:
 	_show_line()
 
 
+## Testler/otomasyon için: o an gösterilen satırın tam metni.
+func dialogue_text() -> String:
+	return text_label.text
+
+
 func _show_line() -> void:
 	text_label.text = str(_lines[_index])
 	text_label.visible_characters = 0
 	_typed = 0.0
-	hint_label.text = "E / tık → devam"
+	hint_label.text = "E / tık → devam     Esc → çık"
 
 
 func _process(delta: float) -> void:
@@ -58,6 +64,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	if advance:
 		_advance()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("pause"):
+		cancel()
+		get_viewport().set_input_as_handled()
+
+
+## Konuşmayı yarıda keser; NPC'ye "bitti" haberi gitmez.
+func cancel() -> void:
+	if not _active:
+		return
+	_active = false
+	$Root.hide()
+	GameState.ui_blocking = false
+	if _npc and _npc.has_method("on_dialogue_cancelled"):
+		_npc.on_dialogue_cancelled()
 
 
 func _advance() -> void:

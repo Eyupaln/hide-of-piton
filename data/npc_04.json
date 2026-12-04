@@ -1,29 +1,51 @@
 {
   "id": "npc_04",
-  "name": "Çocuk",
+  "name": "Eylül",
+  "role": "Çocuk",
   "zone": "cafe",
   "is_red_herring": false,
   "dialogue": [
-    "Ben yılanı gördüm! Ama annem inanmıyor.",
-    "Kartları eşleştirirsen sana tam nerede olduğunu söylerim."
+    "Ben her şeyi görürüm! Ama sırayla anlatırım.",
+    "Hayvan listemde kim kaçıncı sırada, bil bakalım!"
   ],
-  "minigame": "res://minigames/matching.tscn",
+  "minigame": "res://minigames/quiz.tscn",
   "clue": "Yılan çalıların arkasında kayboldu, sonra uzun bir iz bıraktı.",
   "minigame_data": {
-    "prompt": "Hafıza kartlarını eşleştir.",
-    "pairs": [
-      [
-        "Piton",
-        "Sürüngen"
-      ],
-      [
-        "Kafes",
-        "Kilit"
-      ],
-      [
-        "Sera",
-        "Sıcak"
-      ]
+    "topic": "Listeler: indeksleme",
+    "questions": [
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "hayvanlar = [\"kedi\", \"piton\", \"kaplumbağa\"]\nprint(hayvanlar[1])",
+        "options": [
+          "kedi",
+          "piton",
+          "kaplumbağa",
+          "hata verir"
+        ],
+        "correct": 1,
+        "hint": "Python saymaya 1'den değil 0'dan başlar.",
+        "explain": "İndeksler 0, 1, 2 diye gider; [1] ikinci eleman yani piton.",
+        "check": "output"
+      },
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "hayvanlar = [\"kedi\", \"piton\", \"kaplumbağa\"]\nprint(hayvanlar[-1])",
+        "options": [
+          "kedi",
+          "piton",
+          "kaplumbağa",
+          "hata verir"
+        ],
+        "correct": 2,
+        "hint": "Eksi indeks listenin sonundan saymaya başlar.",
+        "explain": "[-1] her zaman listenin son elemanıdır: kaplumbağa.",
+        "check": "output"
+      }
     ]
+  },
+  "after": "Yılan çok uzundu! Gerçekten gördüm!",
+  "refutes": {
+    "npc": "npc_07",
+    "text": "Mutfak kapısı sabah kilitliydi, ben denedim; yılan çalılara gitti."
   }
 }

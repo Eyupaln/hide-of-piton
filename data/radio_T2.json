@@ -1,10 +1,25 @@
 {
   "id": "radio_T2",
-  "speaker": "İzci",
-  "role": "İz takibi",
-  "trigger": "clue_3",
+  "speaker": "Mehemmed",
+  "role": "İzci",
+  "trigger": "clue_2",
   "messages": [
     "Toprakta taze bir iz var... galiba güneye gidiyor.",
     "Yok yok, yanlış okumuşum. Doğuya bak."
-  ]
+  ],
+  "field": {
+    "zone": "animals",
+    "pos": [
+      220,
+      260
+    ],
+    "before": [
+      "Toprağa bakıyorum, iz arıyorum.",
+      "Piton izi zikzak gibidir. Düz bir çizgi görürsen o başka bir şeyin izi."
+    ],
+    "after": [
+      "Telsizde önce 'güney' dedim, sonra düzelttim: iz doğuya gidiyor.",
+      "Sürüngenlerden doğuya... yani arka bahçe tarafına."
+    ]
+  }
 }

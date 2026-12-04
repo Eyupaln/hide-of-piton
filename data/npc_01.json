@@ -1,29 +1,46 @@
 {
   "id": "npc_01",
-  "name": "Bilet Gişesi",
+  "name": "Gülçin",
+  "role": "Bilet Gişesi",
   "zone": "entrance",
   "is_red_herring": false,
   "dialogue": [
-    "Hoş geldin dedektif. Bu sabah her şey normaldi...",
-    "Bilet kayıtlarına bakmamı istersen, önce bir el at."
+    "Hoş geldin Dedektif Musa. Bu sabah her şey normaldi...",
+    "Gişe bilgisayarım Python'la çalışıyor. Bana yardım et, kayıtları açayım."
   ],
-  "minigame": "res://minigames/matching.tscn",
+  "minigame": "res://minigames/quiz.tscn",
   "clue": "Sabah 9'dan önce 12 kişi girmiş; çıkışta kimse piton taşımamış.",
   "minigame_data": {
-    "prompt": "Bilet numaralarını türleriyle eşleştir.",
-    "pairs": [
-      [
-        "A-104",
-        "Aile"
-      ],
-      [
-        "B-207",
-        "Öğrenci"
-      ],
-      [
-        "C-315",
-        "Grup"
-      ]
+    "topic": "Algoritma ve değişkenler",
+    "questions": [
+      {
+        "question": "Algoritma nedir?",
+        "options": [
+          "Bir problemi çözmek için sıralı, açık adımlar",
+          "Bir programlama dili",
+          "Bilgisayarın donanımı",
+          "Sadece bir matematik formülü"
+        ],
+        "correct": 0,
+        "hint": "Yemek tarifini düşün: önce ne yapılır, sonra ne?",
+        "explain": "Algoritma adım adım çözüm yoludur; Python ise bu adımları yazdığımız dildir.",
+        "check": "none"
+      },
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "ziyaretci = 12\nziyaretci = ziyaretci + 3\nprint(ziyaretci)",
+        "options": [
+          "12",
+          "15",
+          "123",
+          "ziyaretci"
+        ],
+        "correct": 1,
+        "hint": "Değişken bir kutudur. İkinci satır kutudaki değeri değiştiriyor.",
+        "explain": "ziyaretci önce 12, sonra 12 + 3 = 15 olarak yeniden atanır.",
+        "check": "output"
+      }
     ]
-  }
+  },
+  "after": "Gişede başka bir şey görmedim, kusura bakma."
 }

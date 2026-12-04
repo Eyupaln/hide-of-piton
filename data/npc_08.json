@@ -1,23 +1,47 @@
 {
   "id": "npc_08",
-  "name": "Güvenlik Amiri",
+  "name": "Mircefer",
+  "role": "Güvenlik Amiri",
   "zone": "animals",
   "is_red_herring": false,
   "dialogue": [
     "Kamera kaydına baktım ama kod kısmı bulanık.",
-    "Çıktıyı doğru tahmin et, kaydı birlikte izleyelim."
+    "Koşulları doğru okursan kaydı birlikte izleyelim."
   ],
   "minigame": "res://minigames/quiz.tscn",
   "clue": "Kamera kaydında gölge sera yönüne gidiyor; saat 09:12.",
   "minigame_data": {
-    "question": "x = 5\\ny = x * 2\\nprint(y) — çıktı nedir?",
-    "options": [
-      "5",
-      "7",
-      "10",
-      "25"
-    ],
-    "correct": 2,
-    "python": "x = 5\ny = x * 2\nprint(y)"
-  }
+    "topic": "Koşullar: if, elif, else",
+    "questions": [
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "saat = 9\nif saat < 9:\n    print(\"kapı kapalı\")\nelif saat == 9:\n    print(\"kamera açık\")\nelse:\n    print(\"bahçe açık\")",
+        "options": [
+          "kapı kapalı",
+          "kamera açık",
+          "bahçe açık",
+          "hiçbir şey"
+        ],
+        "correct": 1,
+        "hint": "Koşullar yukarıdan aşağı denenir; ilk doğru olan çalışır.",
+        "explain": "saat < 9 yanlış, saat == 9 doğru → elif bloğu çalışır, gerisine bakılmaz.",
+        "check": "output"
+      },
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "kamera = True\ngece = False\nprint(kamera and not gece)",
+        "options": [
+          "True",
+          "False",
+          "None",
+          "hata verir"
+        ],
+        "correct": 0,
+        "hint": "not, False'u True yapar. and için iki tarafın da doğru olması gerekir.",
+        "explain": "not gece → True; True and True → True.",
+        "check": "output"
+      }
+    ]
+  },
+  "after": "Kayıtta başka bir şey yok."
 }

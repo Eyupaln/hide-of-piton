@@ -1,10 +1,24 @@
 {
   "id": "radio_T5",
-  "speaker": "Bakıcı",
-  "role": "Alışkanlık",
-  "trigger": "clue_5",
+  "speaker": "Halit",
+  "role": "Bakıcı",
+  "trigger": "backyard_unlocked",
   "messages": [
     "Zeytin öğleden sonraları hep uyur.",
     "Sıcak bir köşe bulduysa, kımıldatmadan yatar."
-  ]
+  ],
+  "field": {
+    "zone": "backyard",
+    "pos": [
+      460,
+      260
+    ],
+    "before": [
+      "Zeytin'e ben bakıyorum. Sabah yemini yemedi; bu hiç olmaz."
+    ],
+    "after": [
+      "Zeytin öğleden sonra hep uyur.",
+      "Sıcak bir köşe bulduysa kımıldamadan yatar. Gürültü yapma, ürkütme."
+    ]
+  }
 }

@@ -26,6 +26,7 @@ EventBus="*res://autoload/event_bus.gd"
 Controls="*res://autoload/controls.gd"
 MiniGames="*res://autoload/mini_games.gd"
 Radio="*res://autoload/radio.gd"
+ZoneManager="*res://autoload/zone_manager.gd"
 
 [display]
 
@@ -34,6 +35,10 @@ window/size/viewport_height=270
 window/size/window_width_override=1440
 window/size/window_height_override=810
 window/stretch/mode="canvas_items"
+
+[gui]
+
+theme/custom="res://art/ui/ui_theme.tres"
 
 [rendering]
 

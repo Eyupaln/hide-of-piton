@@ -1,22 +1,61 @@
 {
   "id": "npc_10",
-  "name": "Hediyelik Eşya Satıcısı",
+  "name": "Zümra",
+  "role": "Hediyelik Eşya Satıcısı",
   "zone": "entrance",
   "is_red_herring": true,
   "dialogue": [
-    "Yılan havuzda yüzüyordu, kendi gözümle gördüm!",
-    "Önce benimle pazarlık yap, sonra anlatırım."
+    "Her şey indirimde! Ama hesap makinem Python.",
+    "İşlemleri doğru yaparsan sana bir sır veririm."
   ],
   "minigame": "res://minigames/quiz.tscn",
   "clue": "Piton havuza düştü, orada yüzüyor.",
   "minigame_data": {
-    "question": "200 TL'lik ürüne %25 indirim yapılırsa fiyat kaç TL olur?",
-    "options": [
-      "125 TL",
-      "150 TL",
-      "160 TL",
-      "175 TL"
-    ],
-    "correct": 1
-  }
+    "topic": "Operatörler ve print biçimlendirme",
+    "questions": [
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "fiyat = 200\nindirim = fiyat * 25 / 100\nprint(fiyat - indirim)",
+        "options": [
+          "150",
+          "150.0",
+          "50.0",
+          "175"
+        ],
+        "correct": 1,
+        "hint": "Python'da / bölmesinin sonucu her zaman hangi tiptir?",
+        "explain": "/ her zaman float döndürür: 200 * 25 / 100 = 50.0, 200 - 50.0 = 150.0.",
+        "check": "output"
+      },
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "print(17 // 5, 17 % 5)",
+        "options": [
+          "3 2",
+          "3.4 2",
+          "2 3",
+          "3.4"
+        ],
+        "correct": 0,
+        "hint": "// tam bölme (küsurat atılır), % kalan demektir.",
+        "explain": "17 // 5 = 3, 17 % 5 = 2 (17 = 5 × 3 + 2).",
+        "check": "output"
+      },
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "urun = \"magnet\"\nfiyat = 40\nprint(f\"{urun}: {fiyat} TL\")",
+        "options": [
+          "magnet: 40 TL",
+          "{urun}: {fiyat} TL",
+          "urun: fiyat TL",
+          "magnet 40"
+        ],
+        "correct": 0,
+        "hint": "Tırnağın başındaki f harfi süslü parantezlere ne yapar?",
+        "explain": "f-string içindeki {urun} ve {fiyat} değişkenlerin değeriyle değiştirilir.",
+        "check": "output"
+      }
+    ]
+  },
+  "after": "İndirim hâlâ geçerli, ama başka bilgim yok."
 }

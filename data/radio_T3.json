@@ -1,10 +1,25 @@
 {
   "id": "radio_T3",
-  "speaker": "Veteriner",
-  "role": "Davranış",
-  "trigger": "clue_2",
+  "speaker": "Aysel",
+  "role": "Veteriner",
+  "trigger": "clue_1",
   "messages": [
     "Pitonlar sıcak ve nemli yerleri seçer.",
     "Serayı kontrol etmeni öneririm."
-  ]
+  ],
+  "field": {
+    "zone": "animals",
+    "pos": [
+      440,
+      360
+    ],
+    "before": [
+      "Zeytin'in kafesini inceledim. Yara bere yok, korkmuş da değil.",
+      "Pitonlar soğukkanlıdır; vücut ısılarını çevreden alırlar."
+    ],
+    "after": [
+      "Pitonlar sıcak ve nemli yerleri seçer.",
+      "Bu bahçede en sıcak, en nemli yer neresi? Ben olsam seraya bakardım."
+    ]
+  }
 }

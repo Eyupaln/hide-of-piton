@@ -16,7 +16,8 @@ func _build() -> void:
 	if _pairs.is_empty():
 		_pairs = [["?", "?"]]
 
-	var v := _panel("Mini Oyun · Eşleştirme", str(data.get("prompt", "Eşleşen çiftleri bul.")))
+	var title := "Python · %s" % str(data["topic"]) if data.has("topic") else "Mini Oyun · Eşleştirme"
+	var v := _panel(title, str(data.get("prompt", "Eşleşen çiftleri bul.")))
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 12)
 	v.add_child(cols)

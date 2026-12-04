@@ -4,6 +4,10 @@ extends Node
 ##   godot --headless --path . tests/smoke_test.tscn
 ## 12 NPC JSON'unu, 4 mini oyun sahnesini ve quiz başarı akışını doğrular.
 
+# Autoload'lara çalışma zamanında eriş (bkz. zone_flow_test.gd).
+@onready var gs: Node = get_node("/root/GameState")
+@onready var zm: Node = get_node("/root/ZoneManager")
+
 var failures := 0
 
 
@@ -14,6 +18,13 @@ func _ready() -> void:
 	await _check_quiz_success()
 	await _check_characters()
 	await _check_ui()
+	await _check_zones()
+	await _check_backyard_lock()
+	await _check_final_search()
+	await _check_no_minigame_loop()
+	await _check_deduction()
+	await _check_facing()
+	await _check_team()
 
 	print("\n=== SMOKE %s (%d hata) ===" % ["OK" if failures == 0 else "FAIL", failures])
 	get_tree().quit(0 if failures == 0 else 1)
@@ -56,16 +67,16 @@ func _check_npc_data() -> void:
 
 
 func _check_minigames() -> void:
-	var cases := [
-		["res://minigames/quiz.tscn", "res://data/npc_02.json"],
-		["res://minigames/matching.tscn", "res://data/npc_06.json"],
-		["res://minigames/click_find.tscn", "res://data/npc_09.json"],
-		["res://minigames/choice.tscn", "res://data/npc_12.json"],
-	]
+	# Her NPC'nin kendi mini oyunu + kullanılmayan iki şablon (örnek veriyle)
+	var cases := []
+	for i in range(1, 13):
+		var d := _read_json("res://data/npc_%02d.json" % i)
+		cases.append([str(d.get("minigame", "")), d.get("minigame_data", {})])
+	cases.append(["res://minigames/click_find.tscn", {"prompt": "Bul", "target": [0.5, 0.5]}])
+	cases.append(["res://minigames/choice.tscn", {"prompt": "Seç", "options": ["a", "b"], "correct": 0}])
 	for c in cases:
-		var npc_data := _read_json(c[1])
 		var mg = load(c[0]).instantiate()
-		mg.data = npc_data.get("minigame_data", {})
+		mg.data = c[1]
 		add_child(mg)
 		await get_tree().process_frame
 		if mg.feedback == null:
@@ -75,7 +86,7 @@ func _check_minigames() -> void:
 
 
 func _check_quiz_success() -> void:
-	var npc_data := _read_json("res://data/npc_02.json")
+	var npc_data := _read_json("res://data/npc_10.json")   # 3 soruluk quiz
 	var mg = load("res://minigames/quiz.tscn").instantiate()
 	mg.data = npc_data.get("minigame_data", {})
 	var got := [null]
@@ -83,13 +94,21 @@ func _check_quiz_success() -> void:
 	add_child(mg)
 	await get_tree().process_frame
 
-	var correct := int(mg.data.get("correct", 0))
-	await mg._answer(correct, correct)
-	await get_tree().process_frame
+	var n: int = mg.questions.size()
+	if n < 2:
+		_fail("Çok sorulu quiz yüklenmedi")
+	# Yanlış cevap ilerletmemeli
+	var q0: Dictionary = mg.questions[0]
+	mg._answer((int(q0["correct"]) + 1) % q0["options"].size())
+	if mg.index != 0 or mg._locked:
+		_fail("Yanlış cevap soruyu geçti")
+	for i in n:
+		mg.answer_correct()
+		await get_tree().process_frame
 
 	if got[0] != true:
 		_fail("Quiz doğru cevapta finished(true) göndermedi")
-	if GameState.ui_blocking:
+	if gs.ui_blocking:
 		_fail("Mini oyun kapandıktan sonra ui_blocking açık kaldı")
 
 
@@ -137,3 +156,312 @@ func _check_ui() -> void:
 
 	ui.queue_free()
 	await get_tree().process_frame
+
+
+func _check_zones() -> void:
+	var zones := [
+		["res://scenes/zones/zone_entrance.tscn", "GİRİŞ", ["npc_01", "npc_02", "npc_10"]],
+		["res://scenes/zones/zone_cafe.tscn", "KAFE", ["npc_03", "npc_04", "npc_07"]],
+		["res://scenes/zones/zone_animals.tscn", "SÜRÜNGENLER", ["npc_05", "npc_06", "npc_08"]],
+		["res://scenes/zones/zone_backyard.tscn", "ARKA BAHÇE", ["npc_09", "npc_11", "npc_12"]],
+	]
+	zm.reset()
+
+	for entry in zones:
+		var path: String = entry[0]
+		var title: String = entry[1]
+		var expected: Array = entry[2]
+		if not ResourceLoader.exists(path):
+			_fail("Bölge sahnesi yok: %s" % path)
+			continue
+
+		var zone = load(path).instantiate()
+		add_child(zone)
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+		if str(zone.zone_title) != title:
+			_fail("%s: başlık '%s' bekleniyordu" % [path, title])
+
+		var npc_ids := []
+		for child in zone.get_children():
+			if child.is_in_group("npc"):
+				npc_ids.append(str(child.data.get("id", "")))
+		for id in expected:
+			if not npc_ids.has(id):
+				_fail("%s: %s NPC'si yok (bulunan: %s)" % [path, id, npc_ids])
+
+		if get_tree().get_nodes_in_group("zone_exit").size() < 1:
+			_fail("%s: hiç çıkış kapısı yok" % path)
+
+		var player = zone.get_node_or_null("Player")
+		if player == null:
+			_fail("%s: Player düğümü yok" % path)
+		elif player.global_position.distance_to(zone.default_spawn) > 1.0:
+			_fail("%s: oyuncu doğuş noktasında değil" % path)
+
+		zone.queue_free()
+		await get_tree().process_frame
+
+
+func _check_backyard_lock() -> void:
+	if gs.backyard_unlocked:
+		_fail("Test başında arka bahçe kilitli olmalıydı")
+
+	var zone = load("res://scenes/zones/zone_animals.tscn").instantiate()
+	add_child(zone)
+	await get_tree().process_frame
+
+	var locked := 0
+	for exit in get_tree().get_nodes_in_group("zone_exit"):
+		if exit.requires_unlock:
+			locked += 1
+	if locked != 1:
+		_fail("Sürüngenler bölgesinde 1 kilitli kapı bekleniyordu, %d bulundu" % locked)
+
+	zone.queue_free()
+	await get_tree().process_frame
+
+
+
+## Final: arama noktası ilk E'de onay ister, ikincide tahmin eder.
+## Yanlış yer 1 hak düşürür ve kapanır; sera oyunu kazandırır.
+func _check_final_search() -> void:
+	gs.reset()
+	gs.backyard_unlocked = true
+	var won := [false]
+	var on_won := func() -> void: won[0] = true
+	get_node("/root/EventBus").game_won.connect(on_won)
+
+	var spot_script := load("res://scenes/zones/search_spot.gd")
+	var wrong: Area2D = Area2D.new()
+	wrong.set_script(spot_script)
+	wrong.location = "kaya_havuzu"
+	add_child(wrong)
+	var right: Area2D = Area2D.new()
+	right.set_script(spot_script)
+	right.location = "sera"
+	add_child(right)
+	await get_tree().process_frame
+
+	wrong.interact()   # onay
+	if gs.guesses_left != gs.MAX_GUESSES:
+		_fail("İlk E tahmin hakkı düşürmemeli")
+	wrong.interact()   # tahmin
+	if gs.guesses_left != gs.MAX_GUESSES - 1:
+		_fail("Yanlış yer hak düşürmedi: %d" % gs.guesses_left)
+	wrong.interact()
+	wrong.interact()
+	if gs.guesses_left != gs.MAX_GUESSES - 1:
+		_fail("Aynı yanlış yer ikinci kez denenebildi")
+
+	right.interact()
+	right.interact()
+	if not won[0]:
+		_fail("Serada arama oyunu kazandırmadı")
+
+	get_node("/root/EventBus").game_won.disconnect(on_won)
+	wrong.queue_free()
+	right.queue_free()
+	gs.reset()
+
+
+## Mini oyun kapatılınca "ipucu veremem" mesajı çıkar; o mesaj kapanınca
+## mini oyun YENİDEN AÇILMAMALI (eski hata: sonsuz döngü, oyuncu çıkamıyordu).
+func _check_no_minigame_loop() -> void:
+	gs.reset()
+	var ui: Node = load("res://scenes/ui/game_ui.tscn").instantiate()
+	add_child(ui)
+	var npc = load("res://scenes/npc/npc.tscn").instantiate()
+	npc.data_path = "res://data/npc_08.json"
+	add_child(npc)
+	await get_tree().process_frame
+
+	var box = get_tree().get_first_node_in_group("dialogue_box")
+	npc.on_dialogue_finished()          # konuşma bitti -> mini oyun açılır
+	await get_tree().process_frame
+	var mg := _find_minigame()
+	if mg == null:
+		_fail("Mini oyun açılmadı")
+	else:
+		mg._close(false)                 # oyuncu kapattı
+		await get_tree().process_frame
+		await get_tree().process_frame
+		if not box._active:
+			_fail("Kapatınca bilgi mesajı çıkmadı")
+		box._close()                     # mesajı kapat
+		await get_tree().process_frame
+		await get_tree().process_frame
+		if _find_minigame() != null:
+			_fail("Mini oyun kendiliğinden yeniden açıldı (döngü)")
+		if gs.ui_blocking:
+			_fail("Mesaj kapandıktan sonra oyuncu hâlâ kilitli")
+
+	# Esc ile kesilen konuşma mini oyun açmamalı
+	box.start(npc, "Test", ["satır"])
+	box.cancel()
+	await get_tree().process_frame
+	if _find_minigame() != null or gs.ui_blocking:
+		_fail("Esc konuşmayı temiz kapatmadı")
+
+	npc.queue_free()
+	ui.queue_free()
+	await get_tree().process_frame
+	gs.reset()
+
+
+func _find_minigame() -> Node:
+	for n in get_tree().root.find_children("*", "CanvasLayer", true, false):
+		if n.get_script() != null and n.has_signal("finished") and not n.solved:
+			return n
+	return null
+
+
+## Çelişki, işaret puanı, NPC hafızası ve telsiz kaydı.
+func _check_deduction() -> void:
+	gs.reset()
+	await get_tree().process_frame
+
+	# Her yanlış ipucunun bir çürüteni olmalı
+	for red in ["npc_02", "npc_05", "npc_07", "npc_10"]:
+		if not gs.refutations.has(red):
+			_fail("Yanlış ipucu %s için çelişki tanımlı değil" % red)
+
+	gs.add_clue("npc_02", "kafe", true)
+	if not gs.found_contradictions().is_empty():
+		_fail("Tek taraf varken çelişki gösterildi")
+	gs.add_clue("npc_03", "simit", false)
+	if not gs.found_contradictions().has("npc_02"):
+		_fail("Dondurmacı ↔ Simitçi çelişkisi bulunmadı")
+
+	# İşaret puanı: yanlışı şüpheli, doğruyu doğru işaretle
+	gs.cycle_mark("npc_02"); gs.cycle_mark("npc_02")   # -> supheli
+	gs.cycle_mark("npc_03")                            # -> dogru
+	var sc: Dictionary = gs.score()
+	if sc["right_marks"] != 2 or sc["wrong_marks"] != 0:
+		_fail("İşaret puanı yanlış: %s" % sc)
+	gs.cycle_mark("npc_03"); gs.cycle_mark("npc_03")   # -> işaretsiz
+	gs.cycle_mark("npc_02"); gs.cycle_mark("npc_02")   # supheli -> yok -> dogru
+	sc = gs.score()
+	if sc["wrong_marks"] != 1:
+		_fail("Yanlış işaret sayılmadı: %s" % sc)
+
+	# NPC bölgeye dönünce ipucunu hatırlamalı
+	var npc = load("res://scenes/npc/npc.tscn").instantiate()
+	npc.data_path = "res://data/npc_03.json"
+	add_child(npc)
+	await get_tree().process_frame
+	if not npc._gave_clue:
+		_fail("NPC verdiği ipucunu unuttu (bölge yeniden kurulunca)")
+	npc.queue_free()
+
+	# Telsiz kaydı
+	get_node("/root/EventBus").radio_message.emit("Şef", "deneme")
+	if gs.radio_log.is_empty() or gs.radio_log[-1]["text"] != "deneme":
+		_fail("Telsiz mesajı deftere kaydedilmedi")
+
+	var txt: String = load("res://scenes/ui/game_over.gd").report_text(gs.score(), true)
+	if not "Puan" in txt:
+		_fail("Oyun sonu raporunda puan yok")
+	gs.reset()
+	await get_tree().process_frame
+
+
+## Oyuncu soldayken NPC sola bakmalı (sağa bakan kare + yatay çevirme),
+## arkadan çapraz poz olan 4. satıra ("idle_left") geçmemeli.
+func _check_facing() -> void:
+	var npc = load("res://scenes/npc/npc.tscn").instantiate()
+	npc.data_path = "res://data/npc_03.json"
+	npc.position = Vector2(100, 100)
+	add_child(npc)
+	var dummy := Node2D.new()
+	dummy.position = Vector2(60, 100)
+	add_child(dummy)
+	await get_tree().process_frame
+	npc._face_towards(dummy)
+	if npc.anim.animation != &"idle_right" or not npc.anim.flip_h:
+		_fail("NPC sola dönünce yanlış kare: %s flip=%s" % [npc.anim.animation, npc.anim.flip_h])
+	dummy.position = Vector2(140, 100)
+	npc._face_towards(dummy)
+	if npc.anim.animation != &"idle_right" or npc.anim.flip_h:
+		_fail("NPC sağa dönünce yanlış kare")
+	npc.queue_free()
+	dummy.queue_free()
+	await get_tree().process_frame
+
+
+## Telsiz ekibi sahada: doğru bölgede çıkar, mini oyun açmaz,
+## telsiz mesajı gelince söyledikleri değişir.
+func _check_team() -> void:
+	gs.reset()
+	Radio.reset()
+	var expect := {
+		"entrance": ["Eyyüp", "Kenan"], "cafe": ["Bilal"],
+		"animals": ["Mehemmed", "Aysel"], "backyard": ["Halit"],
+	}
+	var total := 0
+	for z in expect:
+		var zone: Node2D = load("res://scenes/zones/zone_%s.tscn" % z).instantiate()
+		add_child(zone)
+		await get_tree().process_frame
+		var names := []
+		for m in get_tree().get_nodes_in_group("team"):
+			if zone.is_ancestor_of(m):
+				names.append(str(m.data.get("speaker", "")))
+				if m._anim.sprite_frames == null:
+					_fail("Ekip üyesinin sprite'ı yok: %s" % m.name)
+		names.sort()
+		var want: Array = expect[z].duplicate()
+		want.sort()
+		if names != want:
+			_fail("%s bölgesinde ekip %s, beklenen %s" % [z, names, want])
+		total += names.size()
+		zone.queue_free()
+		await get_tree().process_frame
+	if total != 6:
+		_fail("Sahada 6 ekip üyesi olmalı, %d var" % total)
+
+	# Önce/sonra diyalogu ve konuşma
+	Radio.reset()
+	var ui: Node = load("res://scenes/ui/game_ui.tscn").instantiate()
+	add_child(ui)
+	var r := _read_json("res://data/radio_T6.json")
+	var m := CharacterBody2D.new()
+	m.set_script(load("res://scenes/npc/team_member.gd"))
+	m.setup(r, Vector2(100, 100))
+	add_child(m)
+	await get_tree().process_frame
+	var before: Array = m.lines()
+	Radio._played["radio_T6"] = true
+	var after: Array = m.lines()
+	if before == after or after.is_empty() or before.is_empty():
+		_fail("Ekip üyesi telsizden önce/sonra aynı şeyi söylüyor")
+	m.speak()
+	await get_tree().process_frame
+	var box = get_tree().get_first_node_in_group("dialogue_box")
+	if not box._active or not str(box.name_label.text).begins_with("Bilal"):
+		_fail("Ekip üyesiyle konuşma açılmadı")
+	box._close()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if _find_minigame() != null:
+		_fail("Ekip üyesi mini oyun açmamalı")
+	if gs.ui_blocking:
+		_fail("Ekip konuşması bitince oyuncu kilitli kaldı")
+	for l in m.lines():
+		if "{" in str(l):
+			_fail("Doldurulmamış yer tutucu: %s" % l)
+	var t1 := CharacterBody2D.new()
+	t1.set_script(load("res://scenes/npc/team_member.gd"))
+	t1.setup(_read_json("res://data/radio_T1.json"), Vector2(0, 0))
+	add_child(t1)
+	Radio._played["radio_T1"] = true
+	for l in t1.lines():
+		if "{" in str(l):
+			_fail("Doldurulmamış yer tutucu: %s" % l)
+	m.queue_free()
+	t1.queue_free()
+	ui.queue_free()
+	await get_tree().process_frame
+	Radio.reset()
+	gs.reset()

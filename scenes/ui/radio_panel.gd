@@ -34,6 +34,7 @@ func _build() -> void:
 	panel.offset_top = 8.0
 	panel.offset_bottom = 66.0
 	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	panel.theme_type_variation = &"RadioPanel"
 	_root.add_child(panel)
 
 	var margin := MarginContainer.new()
@@ -47,10 +48,18 @@ func _build() -> void:
 	v.add_theme_constant_override("separation", 2)
 	margin.add_child(v)
 
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 4)
+	v.add_child(head)
+	var icon := TextureRect.new()
+	icon.texture = load("res://art/ui/icon_radio.png")
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	head.add_child(icon)
+
 	_speaker = Label.new()
 	_speaker.add_theme_font_size_override("font_size", 10)
-	_speaker.add_theme_color_override("font_color", Color(1, 0.84, 0.4))
-	v.add_child(_speaker)
+	_speaker.add_theme_color_override("font_color", Color(0.39, 0.77, 0.81))
+	head.add_child(_speaker)
 
 	_text = Label.new()
 	_text.add_theme_font_size_override("font_size", 10)
@@ -60,7 +69,7 @@ func _build() -> void:
 
 
 func _on_message(speaker: String, text: String) -> void:
-	_speaker.text = "TELSİZ · " + speaker
+	_speaker.text = "DEFTER" if speaker == "Defter" else "TELSİZ · " + speaker
 	_text.text = text
 	_text.visible_characters = 0
 	_typing = 0.0

@@ -9,5 +9,6 @@ signal dialogue_finished(npc_id: String)
 signal radio_message(speaker: String, text: String)
 signal minigame_finished(success: bool)
 signal backyard_unlocked
+signal zone_entered(title: String)
 signal game_won
 signal game_lost

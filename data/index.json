@@ -2,101 +2,119 @@
   "npcs": [
     {
       "id": "npc_01",
-      "name": "Bilet Gişesi",
+      "name": "Gülçin",
       "zone": "entrance",
-      "red_herring": false
+      "red_herring": false,
+      "role": "Bilet Gişesi"
     },
     {
       "id": "npc_02",
-      "name": "Dondurmacı",
+      "name": "Rıza",
       "zone": "entrance",
-      "red_herring": true
+      "red_herring": true,
+      "role": "Dondurmacı"
     },
     {
       "id": "npc_03",
-      "name": "Simitçi",
+      "name": "Müseyip",
       "zone": "cafe",
-      "red_herring": false
+      "red_herring": false,
+      "role": "Simitçi"
     },
     {
       "id": "npc_04",
-      "name": "Çocuk",
+      "name": "Eylül",
       "zone": "cafe",
-      "red_herring": false
+      "red_herring": false,
+      "role": "Çocuk"
     },
     {
       "id": "npc_05",
-      "name": "Turist Fotoğrafçı",
+      "name": "Duygu",
       "zone": "animals",
-      "red_herring": true
+      "red_herring": true,
+      "role": "Turist Fotoğrafçı"
     },
     {
       "id": "npc_06",
-      "name": "Yaşlı Bakıcı",
+      "name": "Ertuğrul",
       "zone": "animals",
-      "red_herring": false
+      "red_herring": false,
+      "role": "Yaşlı Bakıcı"
     },
     {
       "id": "npc_07",
-      "name": "Kafe Garsonu",
+      "name": "Diyar",
       "zone": "cafe",
-      "red_herring": true
+      "red_herring": true,
+      "role": "Kafe Garsonu"
     },
     {
       "id": "npc_08",
-      "name": "Güvenlik Amiri",
+      "name": "Mircefer",
       "zone": "animals",
-      "red_herring": false
+      "red_herring": false,
+      "role": "Güvenlik Amiri"
     },
     {
       "id": "npc_09",
-      "name": "Bahçıvan",
+      "name": "Nazar",
       "zone": "backyard",
-      "red_herring": false
+      "red_herring": false,
+      "role": "Bahçıvan"
     },
     {
       "id": "npc_10",
-      "name": "Hediyelik Eşya Satıcısı",
+      "name": "Zümra",
       "zone": "entrance",
-      "red_herring": true
+      "red_herring": true,
+      "role": "Hediyelik Eşya Satıcısı"
     },
     {
       "id": "npc_11",
-      "name": "Sokak Sanatçısı",
+      "name": "Ali",
       "zone": "backyard",
-      "red_herring": false
+      "red_herring": false,
+      "role": "Sokak Sanatçısı"
     },
     {
       "id": "npc_12",
-      "name": "Şüpheli Ziyaretçi",
+      "name": "Ertan",
       "zone": "backyard",
-      "red_herring": false
+      "red_herring": false,
+      "role": "Şüpheli Ziyaretçi"
     }
   ],
   "radio": [
     {
       "id": "radio_T1",
-      "speaker": "Şef"
+      "name": "Eyyüp",
+      "role": "Şef"
     },
     {
       "id": "radio_T2",
-      "speaker": "İzci"
+      "name": "Mehemmed",
+      "role": "İzci"
     },
     {
       "id": "radio_T3",
-      "speaker": "Veteriner"
+      "name": "Aysel",
+      "role": "Veteriner"
     },
     {
       "id": "radio_T4",
-      "speaker": "Güvenlik"
+      "name": "Kenan",
+      "role": "Güvenlik"
     },
     {
       "id": "radio_T5",
-      "speaker": "Bakıcı"
+      "name": "Halit",
+      "role": "Bakıcı"
     },
     {
       "id": "radio_T6",
-      "speaker": "Stajyer"
+      "name": "Bilal",
+      "role": "Stajyer"
     }
   ],
   "zones": {
@@ -120,5 +138,9 @@
       "npc_11",
       "npc_12"
     ]
+  },
+  "player": {
+    "name": "Musa",
+    "role": "Dedektif"
   }
 }

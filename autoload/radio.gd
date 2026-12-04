@@ -3,12 +3,15 @@ extends Node
 ## Telsiz sistemi: data/radio_T*.json dosyalarını yükler, tetikleyicilere
 ## göre mesajları sıraya koyar ve EventBus.radio_message ile yayınlar.
 ##
-## Tetikleyiciler: game_start, clue_2 ... clue_6, backyard_unlocked, game_won
+## Tetikleyiciler: game_start (ilk bölgeye girişte), clue_1 ... clue_N,
+## backyard_unlocked, game_won.
+## Stajyerin itirafı (T6) kapı açılmadan önce, clue_4'te gelir; yoksa kaçırılabilir.
 
 const DELAY_BETWEEN := 3.2
 const START_DELAY := 1.2
 
 var _by_trigger: Dictionary = {}   # trigger -> Array[Dictionary]
+var _all: Array[Dictionary] = []   # tüm telsiz kayıtları (sahadaki ekip için)
 var _played: Dictionary = {}       # radio id -> true
 var _queue: Array[Dictionary] = []
 var _busy := false
@@ -17,6 +20,7 @@ var _busy := false
 func _ready() -> void:
 	_load_all()
 	EventBus.clue_found.connect(_on_clue_found)
+	EventBus.zone_entered.connect(func(_t: String) -> void: fire("game_start"))
 	EventBus.backyard_unlocked.connect(func() -> void: fire("backyard_unlocked"))
 	EventBus.game_won.connect(func() -> void: fire("game_won"))
 
@@ -38,6 +42,7 @@ func _load_all() -> void:
 					if not _by_trigger.has(trigger):
 						_by_trigger[trigger] = []
 					_by_trigger[trigger].append(parsed)
+					_all.append(parsed)
 		file_name = dir.get_next()
 	dir.list_dir_end()
 
@@ -53,7 +58,8 @@ func fire(trigger: String) -> void:
 		_played[id] = true
 		for line in msg.get("messages", []):
 			_queue.append({
-				"speaker": str(msg.get("speaker", "Telsiz")),
+				"speaker": "%s (%s)" % [str(msg.get("speaker", "Telsiz")), str(msg.get("role", ""))]
+						if str(msg.get("role", "")) != "" else str(msg.get("speaker", "Telsiz")),
 				"text": str(line),
 			})
 	_pump()
@@ -73,6 +79,21 @@ func _pump() -> void:
 		EventBus.radio_message.emit(item["speaker"], item["text"])
 		await get_tree().create_timer(DELAY_BETWEEN).timeout
 	_busy = false
+
+
+## Bu telsiz kaydı çaldı mı? (sahadaki ekip ne söyleyeceğini buna göre seçer)
+func has_played(id: String) -> bool:
+	return _played.get(id, false)
+
+
+## "field.zone" alanı verilen bölgeyle eşleşen ekip üyeleri.
+func team_in_zone(zone_key: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for r in _all:
+		var field: Dictionary = r.get("field", {})
+		if str(field.get("zone", "")) == zone_key:
+			out.append(r)
+	return out
 
 
 ## Yeniden başlatmada tüm mesajlar tekrar çalabilsin.

@@ -1,20 +1,64 @@
 {
   "id": "npc_09",
-  "name": "Bahçıvan",
+  "name": "Nazar",
+  "role": "Bahçıvan",
   "zone": "backyard",
   "is_red_herring": false,
   "dialogue": [
     "Bu sabah çalıların biri yerinden oynamış.",
-    "Hangisi olduğunu bulursan sana yönünü söylerim."
+    "Sulama programımda break ve continue var; hangisi ne yapar, söyle bakalım."
   ],
-  "minigame": "res://minigames/click_find.tscn",
+  "minigame": "res://minigames/quiz.tscn",
   "clue": "Sarsılan çalı sera yolunun tam üstünde; oradan geçmiş.",
   "minigame_data": {
-    "prompt": "Sarsılmış çalıyı işaretle.",
-    "target": [
-      0.34,
-      0.62
-    ],
-    "image_hint": "çalılar, sera kapısı, taş yol"
+    "topic": "Döngü kontrolü: break, continue, pass",
+    "questions": [
+      {
+        "question": "Bu kod ekrana ne yazar? (sayılar alt alta yazılır)",
+        "python": "for cali in range(5):\n    if cali == 3:\n        break\n    print(cali)",
+        "options": [
+          "0 1 2",
+          "0 1 2 3",
+          "0 1 2 4",
+          "3"
+        ],
+        "correct": 0,
+        "hint": "break, döngüyü o anda tamamen bitirir.",
+        "explain": "cali 3 olunca break çalışır; 3 yazılmadan döngüden çıkılır.",
+        "check": "output"
+      },
+      {
+        "question": "Bu kod ekrana ne yazar? (sayılar alt alta yazılır)",
+        "python": "for cali in range(4):\n    if cali == 1:\n        continue\n    print(cali)",
+        "options": [
+          "0 2 3",
+          "0 1 2 3",
+          "1",
+          "0"
+        ],
+        "correct": 0,
+        "hint": "continue döngüyü bitirmez; sadece o turun geri kalanını atlar.",
+        "explain": "cali 1 iken continue o turu atlar; döngü 2 ve 3 ile devam eder.",
+        "check": "output"
+      },
+      {
+        "question": "pass komutu ne işe yarar?",
+        "options": [
+          "Hiçbir şey yapmaz; boş bir bloğa yer tutar",
+          "Döngüyü bitirir",
+          "Sonraki tura geçer",
+          "Programı kapatır"
+        ],
+        "correct": 0,
+        "hint": "Python boş bir if veya döngü bloğuna izin vermez. Ne yazarsın?",
+        "explain": "pass hiçbir şey yapmaz; bloğu sonra dolduracaksan yer tutucu olarak kullanılır.",
+        "check": "none"
+      }
+    ]
+  },
+  "after": "Çalılarımı ezen o yılan, eminim.",
+  "refutes": {
+    "npc": "npc_10",
+    "text": "Havuzu 08:30'da boşaltıp temizledim; içinde yüzen bir şey yoktu."
   }
 }

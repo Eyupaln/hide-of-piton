@@ -1,0 +1,25 @@
+ink          #1a120c
+walnut       #2e2219
+wood_dark    #5a3f26
+wood         #8f673f
+wood_light   #b98b5e
+wood_xlight  #c8a480
+paper        #e6dabf
+paper_dark   #d9caa9
+red          #b65e26
+green        #7bad2c
+teal         #37aaa5
+teal_light   #63c5cf
+slate        #1f2a30
+gold         #f0c860
+gray         #868686
+
+9-slice köşe payları (px):
+  panel_wood.png: 6
+  panel_radio.png: 6
+  panel_paper.png: 6
+  btn_normal.png: 4
+  btn_hover.png: 4
+  btn_pressed.png: 4
+  btn_disabled.png: 4
+  btn_focus.png: 4

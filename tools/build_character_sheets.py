@@ -60,9 +60,17 @@ CHARACTERS = [
     ("npc_10",  "bowl hair", (0.88, 0.68, 0.52), (0.50, 0.30, 0.60), (0.65, 0.30, 0.20)),
     ("npc_11",  "bowl hair",  (0.78, 0.58, 0.45), (0.85, 0.75, 0.30), (0.45, 0.30, 0.55)),
     ("npc_12",  "bowl hair",   (0.75, 0.56, 0.42), (0.28, 0.28, 0.30), (0.12, 0.10, 0.10)),
+    # Telsiz ekibi (hayvanat bahcesi personeli). Kaynakta 4 yonlu yuruyuste yalniz
+    # "bowl hair" cizili; digerleri bos kalir. Ayrim sac rengi + is kiyafetiyle.
+    ("team_T1", "bowl hair", (0.80, 0.60, 0.46), (0.25, 0.38, 0.22), (0.42, 0.40, 0.40)),  # Eyyup, Sef
+    ("team_T2", "bowl hair", (0.72, 0.52, 0.38), (0.62, 0.55, 0.35), (0.38, 0.24, 0.14)),  # Mehemmed, Izci
+    ("team_T3", "bowl hair", (0.90, 0.72, 0.58), (0.92, 0.93, 0.95), (0.28, 0.17, 0.12)),  # Aysel, Veteriner
+    ("team_T4", "bowl hair", (0.68, 0.48, 0.36), (0.16, 0.20, 0.32), (0.08, 0.08, 0.10)),  # Kenan, Guvenlik
+    ("team_T5", "bowl hair", (0.86, 0.66, 0.50), (0.35, 0.55, 0.30), (0.72, 0.38, 0.18)),  # Halit, Bakici
+    ("team_T6", "bowl hair", (0.76, 0.56, 0.42), (0.95, 0.55, 0.15), (0.12, 0.10, 0.10)),  # Bilal, Stajyer
 ]
 
-HAIR_LAYERS = {"bowl hair", "bowl hair", "bowl hair", "bowl hair", "bowl hair", "bowl hair"}
+HAIR_LAYERS = {"bowl hair", "short hair", "mop hair", "spikey hair", "curly hair", "long hair"}
 
 # Kaynak referans parlaklÄ±klarÄ± (gÃ¶lgeleme oranÄ±nÄ± korumak iÃ§in)
 SKIN_REF_V = 0.91    # (232,173,125)
@@ -120,9 +128,12 @@ def recolor_hair(img, hair):
 def frame_image(af, frame_index, hair_layer, skin, shirt, hair):
     canvas = Image.new("RGBA", (af.header.width, af.header.height), (0, 0, 0, 0))
     for layer in af.layers:
-        if not layer.visible or layer.layer_type != 0:
-            continue
         name = layer.layer_name
+        if layer.layer_type != 0:
+            continue
+        # Sac katmanlari kaynakta gizli olabilir: secilen sac her zaman cizilir.
+        if not layer.visible and not (name in HAIR_LAYERS and name == hair_layer):
+            continue
         if name in ("bg", "guide"):
             continue
         if name in HAIR_LAYERS and name != hair_layer:
@@ -206,7 +217,10 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     af = AsepriteFile(SRC)
 
+    only = set(sys.argv[1:])  # ornek: python tools/build_character_sheets.py team_T1 team_T2
     for char_id, hair_layer, skin, shirt, hair in CHARACTERS:
+        if only and char_id not in only:
+            continue
         walk = build_sheet(af, "walk", hair_layer, skin, shirt, hair)
         idle = build_sheet(af, "idle", hair_layer, skin, shirt, hair)
         walk.save(OUT / f"{char_id}_walk.png")

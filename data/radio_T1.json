@@ -1,11 +1,26 @@
 {
   "id": "radio_T1",
-  "speaker": "Şef",
-  "role": "Merkez",
+  "speaker": "Eyyüp",
+  "role": "Şef",
   "trigger": "game_start",
   "messages": [
-    "Dedektif, Zeytin bu sabah 09:00'da kayboldu.",
+    "Dedektif Musa, Zeytin bu sabah 09:00'da kayboldu.",
     "Ekip bölgelere dağıldı. Defterini aç, ipuçlarını yaz.",
     "5 sağlam ipucu bulmadan arka bahçe kapısı açılmaz."
-  ]
+  ],
+  "field": {
+    "zone": "entrance",
+    "pos": [
+      340,
+      280
+    ],
+    "before": [
+      "Hoş geldin Dedektif {musa}. Telsizi açık tut, ekip seni oradan arayacak."
+    ],
+    "after": [
+      "Zeytin bu sabah 09:00'da kayboldu. Ekip bölgelere dağıldı.",
+      "Defterinde {ipucu} sağlam ipucu var. {kapi}",
+      "Herkesin söylediğine inanma. Birbirini yalanlayanları defterde işaretle."
+    ]
+  }
 }

@@ -67,14 +67,18 @@ Oyunda 18 sınıf arkadaşı karakter olarak yer alır, hepsini ben yazarım: 6'
 
 ### Telsiz ekibi (6 kişi)
 
-| # | Rol | Telsizde görevi | Arkadaş |
-| --- | --- | --- | --- |
-| T1 | Merkez / Şef | Görev verir, baskı kurar | |
-| T2 | İzci | Ayak izi bulur, bazen yanlış yön söyler | |
-| T3 | Veteriner | Pitonun davranışını anlatır | |
-| T4 | Güvenlik | Kamera kaydından haber getirir | |
-| T5 | Bakıcı | Alışkanlıkları anlatır, bir yerde yanılır | |
-| T6 | Stajyer | Hata yapar, kilidi açık bıraktığını kazara söyler | |
+Oyuncunun canlandırdığı dedektif: **Musa**.
+
+Ekip sahada da gezinir; E ile konuşulur. Telsiz mesajı gelmeden önce kendi işinden bahseder, geldikten sonra telsizde söylediğini yüz yüze tekrarlar (mini oyun ve ipucu yok). Konum ve satırlar `data/radio_TX.json` içindeki `field` alanında.
+
+| # | Rol | Telsizde görevi | Arkadaş | Sahada |
+| --- | --- | --- | --- | --- |
+| T1 | Merkez / Şef | Görev verir, baskı kurar | Eyyüp | Giriş |
+| T2 | İzci | Ayak izi bulur, bazen yanlış yön söyler | Mehemmed | Sürüngenler |
+| T3 | Veteriner | Pitonun davranışını anlatır | Aysel | Sürüngenler |
+| T4 | Güvenlik | Kamera kaydından haber getirir | Kenan | Giriş |
+| T5 | Bakıcı | Alışkanlıkları anlatır, bir yerde yanılır | Halit | Arka bahçe |
+| T6 | Stajyer | Hata yapar, kilidi açık bıraktığını kazara söyler | Bilal | Kafe |
 
 ### Sahadaki NPC'ler (12 kişi)
 
@@ -82,18 +86,18 @@ Oyunda 18 sınıf arkadaşı karakter olarak yer alır, hepsini ben yazarım: 6'
 
 | # | NPC | Mini oyun | İpucu | Tür | Arkadaş |
 | --- | --- | --- | --- | --- | --- |
-| N1 | Bilet gişesi | Bilet numarası eşleştirme | Sabahtan beri kaç kişi girdi | Doğru | |
-| N2 | Dondurmacı | Doğru dondurma siparişi | "Yılan kafeye gitti" | Kırmızı balık | |
-| N3 | Simitçi | Para üstü hesabı | Bir çocuk bir şey gördü | Doğru | |
-| N4 | Çocuk | Hafıza kartları | Yılan çalıların arkasında kayboldu | Doğru | |
-| N5 | Turist fotoğrafçı | Fotoğrafta farkı bul | Eski deri izi, yanlış yön | Kırmızı balık | |
-| N6 | Yaşlı bakıcı | Ayak izi eşleştirme (liste/indeks) | İz arka bahçeye gidiyor | Doğru | |
-| N7 | Kafe garsonu | Sipariş döngüsü | "Mutfağa girdi" | Kırmızı balık | |
-| N8 | Güvenlik amiri | Python çıktısı tahmini | Kamera: sera yönü | Doğru | |
-| N9 | Bahçıvan | Sarsılan çalıyı bul | Çalı sera yolunda | Doğru | |
-| N10 | Hediyelik satıcısı | Pazarlık seçimi | "Havuza düştü" | Kırmızı balık | |
-| N11 | Sokak sanatçısı | Seçim sorusu (ritim yerine) | Şüpheli biri dolaşıyordu | Doğru | |
-| N12 | Şüpheli ziyaretçi | Yalan tespiti (diyalog seçimi) | Kilit ipucu: sera sıcak, piton orada | Doğru | |
+| N1 | Bilet gişesi | Bilet numarası eşleştirme | Sabahtan beri kaç kişi girdi | Doğru || Gülçin |
+| N2 | Dondurmacı | Doğru dondurma siparişi | "Yılan kafeye gitti" | Kırmızı balık || Rıza |
+| N3 | Simitçi | Para üstü hesabı | Bir çocuk bir şey gördü | Doğru || Müseyip |
+| N4 | Çocuk | Hafıza kartları | Yılan çalıların arkasında kayboldu | Doğru || Eylül |
+| N5 | Turist fotoğrafçı | Fotoğrafta farkı bul | Eski deri izi, yanlış yön | Kırmızı balık || Duygu |
+| N6 | Yaşlı bakıcı | Ayak izi eşleştirme (liste/indeks) | İz arka bahçeye gidiyor | Doğru || Ertuğrul |
+| N7 | Kafe garsonu | Sipariş döngüsü | "Mutfağa girdi" | Kırmızı balık || Diyar |
+| N8 | Güvenlik amiri | Python çıktısı tahmini | Kamera: sera yönü | Doğru || Mircefer |
+| N9 | Bahçıvan | Sarsılan çalıyı bul | Çalı sera yolunda | Doğru || Nazar |
+| N10 | Hediyelik satıcısı | Pazarlık seçimi | "Havuza düştü" | Kırmızı balık || Zümra |
+| N11 | Sokak sanatçısı | Seçim sorusu (ritim yerine) | Şüpheli biri dolaşıyordu | Doğru || Ali |
+| N12 | Şüpheli ziyaretçi | Yalan tespiti (diyalog seçimi) | Kilit ipucu: sera sıcak, piton orada | Doğru || Ertan |
 
 **Python'lu mini oyunlar:** Üç mini oyun Python bağını kurar: N8 (kod çıktısını tahmin et), N6 (liste ve indeks), N7 (döngüyle sipariş sayma). Kodlar 3-5 satırı geçmez.
 

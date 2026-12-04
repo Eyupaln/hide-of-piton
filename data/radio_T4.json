@@ -1,10 +1,25 @@
 {
   "id": "radio_T4",
-  "speaker": "Güvenlik",
-  "role": "Kamera",
-  "trigger": "clue_4",
+  "speaker": "Kenan",
+  "role": "Güvenlik",
+  "trigger": "clue_3",
   "messages": [
     "Kamera kaydında 09:12'de bir gölge var.",
     "Gölge sürüngenler tarafından çıkıp kuzeye dönüyor."
-  ]
+  ],
+  "field": {
+    "zone": "entrance",
+    "pos": [
+      660,
+      380
+    ],
+    "before": [
+      "Kamera kayıtlarını tarıyorum. Bir şey çıkarsa telsizden haber veririm.",
+      "Kaydın aslı Mircefer Amir'de, sürüngenler tarafında."
+    ],
+    "after": [
+      "Kayıtta 09:12'de bir gölge var.",
+      "Sürüngenler tarafından çıkıp kuzeye dönüyor. Kuzeyde ne var, sen düşün."
+    ]
+  }
 }

@@ -11,11 +11,19 @@ const SPEED := 60.0
 var _facing := "down"
 
 
+func _ready() -> void:
+	# .tscn'deki groups alanı bazı sürümlerde/örneklemelerde düşebiliyor;
+	# NPC ve kapıların oyuncuyu tanıması için grubu kodla da garanti et.
+	add_to_group("player")
+
+
 func _physics_process(_delta: float) -> void:
+	z_index = int(position.y)
+
 	if GameState.ui_blocking:
 		velocity = Vector2.ZERO
 		move_and_slide()
-		anim.play("idle_" + _facing)
+		_play_dir("idle_", _facing)
 		return
 
 	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -24,12 +32,21 @@ func _physics_process(_delta: float) -> void:
 
 	if dir.length_squared() > 0.01:
 		_facing = _direction_name(dir)
-		anim.play("walk_" + _facing)
+		_play_dir("walk_", _facing)
 	else:
-		anim.play("idle_" + _facing)
+		_play_dir("idle_", _facing)
 
 
 func _direction_name(v: Vector2) -> String:
 	if absf(v.x) > absf(v.y):
 		return "right" if v.x > 0.0 else "left"
 	return "down" if v.y > 0.0 else "up"
+
+
+## Karakter sayfasının 4. satırı gerçek "sol" değil, arkadan çapraz bir poz;
+## o yüzden sola bakış = sağa bakan karelerin yatay çevrilmişi.
+func _play_dir(prefix: String, dir: String) -> void:
+	anim.flip_h = dir == "left"
+	var name_ := prefix + ("right" if dir == "left" else dir)
+	if anim.animation != name_ or not anim.is_playing():
+		anim.play(name_)

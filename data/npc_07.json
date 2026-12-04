@@ -1,23 +1,47 @@
 {
   "id": "npc_07",
-  "name": "Kafe Garsonu",
+  "name": "Diyar",
+  "role": "Kafe Garsonu",
   "zone": "cafe",
   "is_red_herring": true,
   "dialogue": [
-    "Yılan mutfağa girdi, tabaklar devrildi!",
-    "Sipariş döngüsünü çözersen detay veririm."
+    "Bugün siparişler döngüye girdi, durmuyor!",
+    "Sipariş sayacımı çözersen mutfağı anlatırım."
   ],
   "minigame": "res://minigames/quiz.tscn",
   "clue": "Piton mutfağa girdi, buzdolabının arkasında saklanıyor.",
   "minigame_data": {
-    "question": "for i in range(3): print(i) — ekrana ne yazar?",
-    "options": [
-      "1 2 3",
-      "0 1 2",
-      "0 1 2 3",
-      "3"
-    ],
-    "correct": 1,
-    "python": "for i in range(3):\n    print(i)"
-  }
+    "topic": "Döngüler: for ve while",
+    "questions": [
+      {
+        "question": "Bu kod ekrana ne yazar? (sayılar alt alta yazılır)",
+        "python": "for i in range(3):\n    print(i)",
+        "options": [
+          "0 1 2",
+          "1 2 3",
+          "0 1 2 3",
+          "3"
+        ],
+        "correct": 0,
+        "hint": "range(3) kaçtan başlar, hangi sayıya gelmeden durur?",
+        "explain": "range(3) → 0, 1, 2. Bitiş sayısı (3) dahil değildir.",
+        "check": "output"
+      },
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "siparis = 0\nwhile siparis < 4:\n    siparis = siparis + 2\nprint(siparis)",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        "correct": 2,
+        "hint": "Koşul her turun başında yeniden kontrol edilir.",
+        "explain": "0 → 2 → 4. Sonra 4 < 4 yanlış olur ve döngü biter.",
+        "check": "output"
+      }
+    ]
+  },
+  "after": "Siparişler bekliyor, başka bilgim yok."
 }

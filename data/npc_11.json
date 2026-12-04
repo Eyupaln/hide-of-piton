@@ -1,21 +1,63 @@
 {
   "id": "npc_11",
-  "name": "Sokak Sanatçısı",
+  "name": "Ali",
+  "role": "Sokak Sanatçısı",
   "zone": "backyard",
   "is_red_herring": false,
   "dialogue": [
-    "Şüpheli görünen biri vardı, ama sanatçıyım; yanılabilirim.",
-    "Doğru soruyu seçersen gerçekten ne gördüğümü anlatırım."
+    "Eskiz defterimde her şeyi not ederim.",
+    "Renk sözlüğümü ve dosyamı çözersen gördüğümü anlatırım."
   ],
-  "minigame": "res://minigames/choice.tscn",
+  "minigame": "res://minigames/quiz.tscn",
   "clue": "Uzun paltolu biri sabah arka bahçede dolaşıyordu, elinde kamera vardı.",
   "minigame_data": {
-    "prompt": "Onu en iyi hangi soruyla tarif ettirebilirsin?",
-    "options": [
-      "Ne renk ayakkabı giyiyordu?",
-      "Elinde ne vardı?",
-      "Kaç yaşındaydı?"
-    ],
-    "correct": 1
-  }
+    "topic": "Sözlükler ve dosya işlemleri",
+    "questions": [
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "renkler = {\"gök\": \"mavi\", \"çim\": \"yeşil\"}\nprint(renkler[\"gök\"])",
+        "options": [
+          "mavi",
+          "gök",
+          "yeşil",
+          "hata verir"
+        ],
+        "correct": 0,
+        "hint": "Sözlükte köşeli paranteze anahtar yazılır, karşılığındaki değer gelir.",
+        "explain": "\"gök\" anahtarının değeri \"mavi\".",
+        "check": "output"
+      },
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "renkler = {\"gök\": \"mavi\", \"çim\": \"yeşil\"}\nprint(renkler.get(\"sera\", \"bilinmiyor\"))",
+        "options": [
+          "bilinmiyor",
+          "None",
+          "hata verir (KeyError)",
+          "sera"
+        ],
+        "correct": 0,
+        "hint": "get(), anahtar yoksa hata vermez; ikinci değeri döndürür.",
+        "explain": "\"sera\" anahtarı yok; get() varsayılan değer olan \"bilinmiyor\"u verir.",
+        "check": "output"
+      },
+      {
+        "question": "Boşluğa (____) ne gelmeli? Dosyaya yazı yazılacak.",
+        "python": "with open(\"eskiz.txt\", \"____\") as dosya:\n    dosya.write(\"paltolu adam\")",
+        "options": [
+          "w",
+          "r",
+          "b",
+          "q"
+        ],
+        "correct": 0,
+        "hint": "write = yazmak. Dosyayı hangi kipte açarsın?",
+        "explain": "\"w\" yazma kipidir. with bloğu bitince dosya kendiliğinden kapanır, close() gerekmez.",
+        "check": "blank",
+        "after": "print(open(\"eskiz.txt\", encoding=\"utf-8\").read())",
+        "expect": "paltolu adam"
+      }
+    ]
+  },
+  "after": "Paltolu adamı bir daha görmedim."
 }

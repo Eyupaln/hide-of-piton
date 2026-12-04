@@ -1,21 +1,75 @@
 {
   "id": "npc_12",
-  "name": "Şüpheli Ziyaretçi",
+  "name": "Ertan",
+  "role": "Şüpheli Ziyaretçi",
   "zone": "backyard",
   "is_red_herring": false,
   "dialogue": [
     "Bana şüpheli diyorlar, oysa sadece fotoğrafçıyım.",
-    "Bana inanıp inanmadığını söyle, sana bir şey göstereceğim."
+    "Herkes hata yapar; önemli olan hatayı yakalamak. Kodu çöz, sana bir şey göstereyim."
   ],
-  "minigame": "res://minigames/choice.tscn",
+  "minigame": "res://minigames/quiz.tscn",
   "clue": "Kilit ipucu: sera sıcak ve nemli; piton kesinlikle orada uyuyor.",
   "minigame_data": {
-    "prompt": "Adamın ifadesindeki tek tutarsızlığı yakala.",
-    "options": [
-      "Sabah 9'da girişteydi.",
-      "Yılanı hiç görmedi.",
-      "Seraya hiç girmedi, ama sera kapısı hâlâ ıslak."
-    ],
-    "correct": 2
-  }
+    "topic": "Hatalar, eval/exit ve modüller",
+    "questions": [
+      {
+        "question": "Bu kod ekrana ne yazar? (satırlar alt alta yazılır)",
+        "python": "try:\n    print(int(\"sera\"))\nexcept ValueError:\n    print(\"hata yakalandı\")\nfinally:\n    print(\"kayıt kapandı\")",
+        "options": [
+          "hata yakalandı kayıt kapandı",
+          "sera kayıt kapandı",
+          "hata yakalandı",
+          "Program çöker"
+        ],
+        "correct": 0,
+        "hint": "int(\"sera\") hata verir. except ne yapar, finally ne zaman çalışır?",
+        "explain": "Hata except ile yakalanır; finally ise hata olsa da olmasa da her zaman çalışır.",
+        "check": "output"
+      },
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "print(eval(\"3 * 4 + 1\"))",
+        "options": [
+          "13",
+          "15",
+          "3 * 4 + 1",
+          "hata verir"
+        ],
+        "correct": 0,
+        "hint": "eval() tırnak içindeki metni bir Python işlemi gibi hesaplar.",
+        "explain": "eval(\"3 * 4 + 1\") → 13. (exec() ise metindeki komutları çalıştırır.)",
+        "check": "output"
+      },
+      {
+        "question": "Programın ortasında exit() çalışırsa ne olur?",
+        "options": [
+          "Program o satırda sonlanır",
+          "Sadece döngü biter, program sürer",
+          "Ekrana exit yazar",
+          "Program baştan başlar"
+        ],
+        "correct": 0,
+        "hint": "exit kelimesi 'çıkış' demek.",
+        "explain": "exit() programı o anda bitirir; sonraki satırlar çalışmaz.",
+        "check": "none"
+      },
+      {
+        "question": "Boşluğa (____) ne gelmeli? Kod 4.0 yazmalı.",
+        "python": "import ____\nprint(math.sqrt(16))",
+        "options": [
+          "math",
+          "random",
+          "sqrt",
+          "os"
+        ],
+        "correct": 0,
+        "hint": "Karekök (sqrt) hangi matematik modülünün içinde?",
+        "explain": "import math ile math modülü yüklenir; math.sqrt(16) → 4.0.",
+        "check": "blank",
+        "expect": "4.0"
+      }
+    ]
+  },
+  "after": "Size söyledim: sera."
 }

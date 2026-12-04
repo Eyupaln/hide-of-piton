@@ -1,22 +1,40 @@
 {
   "id": "npc_02",
-  "name": "Dondurmacı",
+  "name": "Rıza",
+  "role": "Dondurmacı",
   "zone": "entrance",
   "is_red_herring": true,
   "dialogue": [
-    "Piton mı? Ben onu kafede gördüm, yemin ederim!",
-    "Kanıt mı? Önce doğru siparişi hazırla, ondan sonra konuşuruz."
+    "Dondurmalar eriyor, acele et!",
+    "Kasamdaki değerler karıştı: hangisi int, hangisi float? Ayır bakalım."
   ],
-  "minigame": "res://minigames/quiz.tscn",
+  "minigame": "res://minigames/matching.tscn",
   "clue": "Yılan kafeye gitti, orada bir masanın altında saklanıyor.",
   "minigame_data": {
-    "question": "3 külah (25 TL) ve 1 su (10 TL) alan müşteri kaç TL öder?",
-    "options": [
-      "75 TL",
-      "85 TL",
-      "95 TL",
-      "65 TL"
-    ],
-    "correct": 1
-  }
+    "topic": "Veri tipleri",
+    "prompt": "Soldaki her değeri veri tipiyle eşleştir.",
+    "pairs": [
+      [
+        "3",
+        "int"
+      ],
+      [
+        "2.5",
+        "float"
+      ],
+      [
+        "\"vanilya\"",
+        "str"
+      ],
+      [
+        "True",
+        "bool"
+      ],
+      [
+        "None",
+        "NoneType"
+      ]
+    ]
+  },
+  "after": "Dondurmalar eriyor, başka bildiğim yok!"
 }

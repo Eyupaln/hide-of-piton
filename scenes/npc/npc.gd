@@ -12,13 +12,22 @@ var _player_near := false
 var _gave_clue := false
 var _cooldown := 0.0
 var _busy := false
+## Mini oyun kaybedilip/kapatılınca gösterilen mesaj kapanırken mini oyun
+## yeniden açılmasın diye. Oyuncu tekrar E'ye basınca yeniden dener.
+var _skip_minigame_once := false
 
 @onready var bubble: Label = $Bubble
 @onready var anim: AnimatedSprite2D = $Anim
 
+## Başın üstündeki durum işareti: "!" = henüz ipucu alınmadı.
+var _status: Label
+var _key_icon: Sprite2D
+var _t := 0.0
+
 
 func _ready() -> void:
 	add_to_group("npc")
+	z_index = int(global_position.y)
 	bubble.hide()
 	if data_path != "":
 		_load_json()
@@ -26,8 +35,71 @@ func _ready() -> void:
 		data = {"id": name, "name": fallback_name, "dialogue": ["..."], "clue": ""}
 
 	_load_frames()
+	_add_body()
+	# Bölgeden çıkıp dönünce NPC sahnesi yeniden kurulur; ipucu GameState'te.
+	_gave_clue = GameState.collected_clues.has(_id())
+	_make_markers()
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+
+
+## Oyuncu NPC'nin içinden geçmesin diye ayaklarına küçük bir engel.
+func _add_body() -> void:
+	var body := StaticBody2D.new()
+	var col := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(12, 6)
+	col.shape = shape
+	col.position = Vector2(0, -2)
+	body.add_child(col)
+	add_child(body)
+
+
+## Diyalog kutusunda görünen ad: "Müseyip · Simitçi".
+func display_name() -> String:
+	var n := str(data.get("name", fallback_name))
+	var role := str(data.get("role", ""))
+	return n if role == "" else "%s · %s" % [n, role]
+
+
+func _id() -> String:
+	return str(data.get("id", name))
+
+
+func _make_markers() -> void:
+	bubble.text = ""
+	_key_icon = Sprite2D.new()
+	_key_icon.texture = load("res://art/ui/icon_key_e.png")
+	_key_icon.position = Vector2(0, -36)
+	_key_icon.z_index = 4096
+	_key_icon.hide()
+	add_child(_key_icon)
+
+	_status = Label.new()
+	_status.text = "!"
+	_status.position = Vector2(-6, -46)
+	_status.size = Vector2(12, 14)
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_status.add_theme_font_size_override("font_size", 13)
+	_status.add_theme_color_override("font_color", Color(1, 0.84, 0.3))
+	_status.add_theme_color_override("font_outline_color", Color(0.15, 0.08, 0.02))
+	_status.add_theme_constant_override("outline_size", 4)
+	_status.z_index = 4096
+	add_child(_status)
+	_update_markers()
+
+
+func _update_markers() -> void:
+	if _status == null:
+		return
+	_status.visible = not _gave_clue and not _player_near
+	_key_icon.visible = _player_near
+
+
+func _process(delta: float) -> void:
+	if _status and _status.visible:
+		_t += delta
+		_status.position.y = -46.0 + roundf(sin(_t * 4.0) * 1.5)
 
 
 func _load_frames() -> void:
@@ -53,8 +125,7 @@ func _load_json() -> void:
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
 		_player_near = true
-		bubble.text = "E"
-		bubble.show()
+		_update_markers()
 		_face_towards(body)
 
 
@@ -65,13 +136,14 @@ func _face_towards(body: Node2D) -> void:
 		facing = "right" if d.x > 0.0 else "left"
 	else:
 		facing = "down" if d.y > 0.0 else "up"
-	anim.play("idle_" + facing)
+	_play_dir("idle_", facing)
 
 
 func _on_body_exited(body: Node) -> void:
 	if body.is_in_group("player"):
 		_player_near = false
-		bubble.hide()
+		_update_markers()
+		_play_dir("idle_", "down")   # oyuncu gidince tekrar öne bak
 
 
 func _physics_process(delta: float) -> void:
@@ -86,9 +158,20 @@ func _physics_process(delta: float) -> void:
 
 func speak() -> void:
 	var box := get_tree().get_first_node_in_group("dialogue_box")
-	GameState.mark_talked(str(data.get("id", name)))
-	if box:
-		box.start(self, str(data.get("name", fallback_name)), data.get("dialogue", []))
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player:
+		_face_towards(player)
+	GameState.mark_talked(_id())
+	if box == null:
+		return
+	if _gave_clue:
+		# Tekrar konuşma: mini oyun yok, ne dediğini hatırlatır.
+		box.start(self, display_name(), [
+			str(data.get("after", "Bildiğimi anlattım.")),
+			"(Defterde: %s)" % str(data.get("clue", "")),
+		])
+		return
+	box.start(self, display_name(), data.get("dialogue", []))
 
 
 ## DialogueBox, konuşma kapanınca çağırır.
@@ -97,7 +180,16 @@ func on_dialogue_finished() -> void:
 	_cooldown = 0.25
 	if _gave_clue or _busy:
 		return
+	if _skip_minigame_once:
+		_skip_minigame_once = false
+		return
 	_run_minigame()
+
+
+## Esc ile kesilen konuşma: mini oyun açılmaz, tekrar E'ye basılabilir.
+func on_dialogue_cancelled() -> void:
+	_cooldown = 0.25
+	_skip_minigame_once = false
 
 
 ## JSON'daki mini oyunu açar, kazanılırsa ipucunu verir.
@@ -118,10 +210,11 @@ func _run_minigame() -> void:
 		_grant_clue()
 	else:
 		_cooldown = 0.5
+		_skip_minigame_once = true
 		var box := get_tree().get_first_node_in_group("dialogue_box")
 		if box:
-			box.start(self, str(data.get("name", fallback_name)),
-				["Görevi tamamlamadan ipucu veremem."])
+			box.start(self, display_name(),
+				["Görevi tamamlamadan ipucu veremem. Hazır olunca yine gel."])
 
 
 func _grant_clue() -> void:
@@ -132,10 +225,19 @@ func _grant_clue() -> void:
 		return
 
 	_gave_clue = true
+	_update_markers()
 	var is_red := bool(data.get("is_red_herring", false))
 	GameState.add_clue(str(data.get("id", name)), clue, is_red)
 
 	var box := get_tree().get_first_node_in_group("dialogue_box")
 	if box:
-		var suffix := " (şüpheli...)" if is_red else ""
-		box.start(self, "Defter", ["Deftere yazıldı: " + clue + suffix])
+		box.start(self, "Defter", ["Deftere yazıldı: " + clue])
+
+
+## Karakter sayfasının 4. satırı gerçek "sol" değil, arkadan çapraz bir poz;
+## o yüzden sola bakış = sağa bakan karelerin yatay çevrilmişi.
+func _play_dir(prefix: String, dir: String) -> void:
+	anim.flip_h = dir == "left"
+	var name_ := prefix + ("right" if dir == "left" else dir)
+	if anim.animation != name_ or not anim.is_playing():
+		anim.play(name_)

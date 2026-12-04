@@ -13,6 +13,7 @@ desktop.ini
 
 # Ham asset indirmeleri (lisans gereği depoya konmaz; art/ üretilenleri tutar)
 assets/sunnyside/
+art/tiles/sunnyside_16px.png
 
 # Python
 __pycache__/

@@ -1,22 +1,53 @@
 {
   "id": "npc_03",
-  "name": "Simitçi",
+  "name": "Müseyip",
+  "role": "Simitçi",
   "zone": "cafe",
   "is_red_herring": false,
   "dialogue": [
-    "Sabah bir çocuk koşarak geçti, elinde bir şey vardı.",
-    "Para üstünü doğru verirsen, ne gördüğünü anlatırım."
+    "Sabah küçük Eylül koşarak geçti, elinde bir şey vardı.",
+    "Ama önce şu kasa programımı düzelt; para üstünü hep yanlış veriyor."
   ],
   "minigame": "res://minigames/quiz.tscn",
-  "clue": "Bir çocuk sabah sürüngenler tarafına koşarken bir şey görmüş.",
+  "clue": "Küçük Eylül sabah sürüngenler tarafına koşarken bir şey görmüş.",
   "minigame_data": {
-    "question": "Simit 8 TL. Müşteri 50 TL verdi. Para üstü kaç TL?",
-    "options": [
-      "38 TL",
-      "40 TL",
-      "42 TL",
-      "48 TL"
-    ],
-    "correct": 2
+    "topic": "İlk program, input() ve tip dönüşümü",
+    "questions": [
+      {
+        "question": "Ekrana Merhaba yazan doğru Python satırı hangisi?",
+        "options": [
+          "print(\"Merhaba\")",
+          "Print(\"Merhaba\")",
+          "echo \"Merhaba\"",
+          "yaz(\"Merhaba\")"
+        ],
+        "correct": 0,
+        "hint": "Python büyük-küçük harfe duyarlıdır ve kendi komutlarını kullanır.",
+        "explain": "print() ekrana yazar. Print yazarsan Python onu tanımaz (NameError).",
+        "check": "choice_runs",
+        "expect": "Merhaba"
+      },
+      {
+        "question": "Boşluğa (____) ne gelmeli? Müşteri 50 yazınca 42 çıkmalı.",
+        "python": "para = ____(input(\"Kaç TL verdin? \"))\nprint(para - 8)",
+        "options": [
+          "int",
+          "str",
+          "print",
+          "input"
+        ],
+        "correct": 0,
+        "hint": "input() her zaman metin (str) döndürür. Metinden 8 çıkarabilir misin?",
+        "explain": "int() metni tam sayıya çevirir: \"50\" → 50, sonra 50 - 8 = 42.",
+        "check": "blank",
+        "stdin": "50",
+        "expect": "42"
+      }
+    ]
+  },
+  "after": "Simit de alır mısın? Bildiğimi anlattım.",
+  "refutes": {
+    "npc": "npc_02",
+    "text": "Sabahtan beri kafedeyim; masaların altında yılan olsa müşteriler çığlık atardı."
   }
 }

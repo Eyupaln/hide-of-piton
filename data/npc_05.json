@@ -1,20 +1,47 @@
 {
   "id": "npc_05",
-  "name": "Turist Fotoğrafçı",
+  "name": "Duygu",
+  "role": "Turist Fotoğrafçı",
   "zone": "animals",
   "is_red_herring": true,
   "dialogue": [
-    "Bu karelerden birinde bir iz var, ama emin değilim.",
-    "Farkı bulursan sana hangi fotoğraf olduğunu söylerim."
+    "Her şeyi fotoğrafladım ama dosya adlarım karıştı.",
+    "Metin metotlarını biliyorsan doğru fotoğrafı bulalım."
   ],
-  "minigame": "res://minigames/click_find.tscn",
+  "minigame": "res://minigames/quiz.tscn",
   "clue": "Eski bir deri izi var; yılan kuzeye, kaya havuzuna gitmiş olmalı.",
   "minigame_data": {
-    "prompt": "Fotoğraftaki kırık çiti bul.",
-    "target": [
-      0.72,
-      0.41
-    ],
-    "image_hint": "kafesler, çit, kaya havuzu, gölge"
-  }
+    "topic": "Metin metotları ve type()",
+    "questions": [
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "dosya = \"foto\"\nprint(dosya.upper())",
+        "options": [
+          "foto",
+          "FOTO",
+          "Foto",
+          "hata verir"
+        ],
+        "correct": 1,
+        "hint": "upper() kelimesi İngilizcede 'büyük' demek.",
+        "explain": "upper() metnin tüm harflerini büyük yapar; orijinal değişken değişmez.",
+        "check": "output"
+      },
+      {
+        "question": "Bu kod ekrana ne yazar?",
+        "python": "print(type(3.0))",
+        "options": [
+          "<class 'int'>",
+          "<class 'float'>",
+          "<class 'str'>",
+          "3.0"
+        ],
+        "correct": 1,
+        "hint": "Sayıda nokta varsa Python onu hangi tipte saklar?",
+        "explain": "type() bir değerin tipini söyler. 3.0 noktalı olduğu için float'tır.",
+        "check": "output"
+      }
+    ]
+  },
+  "after": "Fotoğraflarımda başka iz yok."
 }

@@ -256,6 +256,88 @@ def portrait_frame():
     return im
 
 
+# ---------------------------------------------------------------- dokunmatik
+# Telefon kontrolleri: sol altta joystick, sağ altta düğmeler.
+# Yarı saydam çizilir ki altındaki harita görünsün.
+
+def _disc(size, rings, alpha=255):
+    """rings: [(yarıçap, renk), ...] büyükten küçüğe. Piksel piksel daire."""
+    im, d = new(size, size)
+    c = (size - 1) / 2
+    pix = im.load()
+    for y in range(size):
+        for x in range(size):
+            r = ((x - c) ** 2 + (y - c) ** 2) ** 0.5
+            col = None
+            for rad, rc in rings:
+                if r <= rad:
+                    col = rc
+            if col:
+                h = col.lstrip("#")
+                pix[x, y] = (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
+    return im, d
+
+
+def joy_base():
+    n = 56
+    im, d = _disc(n, [(27.6, INK), (26.4, WOOD_D), (24.6, WALNUT), (23.4, WALNUT_HI),
+                      (9.5, WALNUT), (8.4, WALNUT)], alpha=170)
+    c = n // 2
+    # 4 yön oku (üçgen), açık ahşap
+    for i in range(4):
+        w = i            # uç dışta: ok dışarıyı gösterir
+        for k in range(-w, w + 1):
+            px(d, c - 1 + k, 6 + i, WOOD_L)      # yukarı
+            px(d, c - 1 + k, n - 7 - i, WOOD_L)  # aşağı
+            px(d, 6 + i, c - 1 + k, WOOD_L)      # sol
+            px(d, n - 7 - i, c - 1 + k, WOOD_L)  # sağ
+    return im
+
+
+def joy_knob():
+    n = 26
+    im, d = _disc(n, [(12.6, INK), (11.4, WOOD_D), (10.2, WOOD), (6.5, WOOD_L)])
+    # üstte parlama
+    for x, y in ((9, 6), (10, 6), (11, 6), (8, 7), (9, 7)):
+        px(d, x, y, WOOD_XL)
+    return im
+
+
+def _round_button(n, icon, fill=WOOD, fill_hi=WOOD_L, alpha=210):
+    im, d = _disc(n, [(n / 2 - 0.4, INK), (n / 2 - 1.6, WOOD_D), (n / 2 - 2.8, fill)], alpha=alpha)
+    pix = im.load()
+    c = (n - 1) / 2
+    for y in range(n):                         # üst yarıda ışık
+        for x in range(n):
+            r = ((x - c) ** 2 + (y - c + 2) ** 2) ** 0.5
+            if pix[x, y][3] and r <= n / 2 - 4.5 and y < c:
+                h = fill_hi.lstrip("#")
+                pix[x, y] = (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
+    if icon is not None:
+        ic = icon()
+        im.alpha_composite(ic, ((n - ic.width) // 2, (n - ic.height) // 2))
+    return im
+
+
+def touch_action():
+    """Büyük eylem düğmesi (E): konuş / incele / devam."""
+    return _round_button(34, icon_magnifier, fill=GREEN, fill_hi="#9cc94a")
+
+
+def touch_journal():
+    return _round_button(26, icon_notebook)
+
+
+def touch_back():
+    """Esc: konuşmadan / defterden çık."""
+    return _round_button(26, icon_close, fill=WOOD_D, fill_hi=WOOD)
+
+
+def touch_radio():
+    """R: telsizde sonraki mesaj."""
+    return _round_button(26, icon_radio, fill=TEAL, fill_hi=TEAL_L)
+
+
 ASSETS = {
     "panel_wood.png": panel_wood,
     "panel_radio.png": panel_radio,
@@ -275,6 +357,12 @@ ASSETS = {
     "icon_heart_full.png": lambda: icon_heart(True),
     "icon_heart_empty.png": lambda: icon_heart(False),
     "portrait_frame.png": portrait_frame,
+    "joy_base.png": joy_base,
+    "joy_knob.png": joy_knob,
+    "touch_action.png": touch_action,
+    "touch_journal.png": touch_journal,
+    "touch_back.png": touch_back,
+    "touch_radio.png": touch_radio,
 }
 
 

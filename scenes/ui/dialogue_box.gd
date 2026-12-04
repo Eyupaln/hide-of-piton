@@ -59,7 +59,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var advance := event.is_action_pressed("interact")
 	var mb := event as InputEventMouseButton
-	if mb != null and mb.pressed:
+	if mb != null and mb.pressed and not _on_touch_control(mb.position):
 		advance = true
 	if advance:
 		_advance()
@@ -67,6 +67,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("pause"):
 		cancel()
 		get_viewport().set_input_as_handled()
+
+
+## Telefonda dokunma bir de fare tıklaması üretir; joystick ya da düğmeye
+## dokunmak konuşmayı ayrıca ilerletmesin.
+func _on_touch_control(p: Vector2) -> bool:
+	var tc := get_tree().get_first_node_in_group("touch_controls")
+	return tc != null and tc.owns_point(p)
 
 
 ## Konuşmayı yarıda keser; NPC'ye "bitti" haberi gitmez.

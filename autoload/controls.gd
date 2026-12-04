@@ -10,6 +10,7 @@ const BINDINGS := {
 	"move_down": [KEY_S, KEY_DOWN],
 	"interact": [KEY_E, KEY_SPACE, KEY_ENTER],
 	"journal": [KEY_TAB],
+	"radio_next": [KEY_R],
 	"pause": [KEY_ESCAPE],
 }
 

@@ -7,7 +7,6 @@ extends Node
 ## backyard_unlocked, game_won.
 ## Stajyerin itirafı (T6) kapı açılmadan önce, clue_4'te gelir; yoksa kaçırılabilir.
 
-const DELAY_BETWEEN := 3.2
 const START_DELAY := 1.2
 
 var _by_trigger: Dictionary = {}   # trigger -> Array[Dictionary]
@@ -15,6 +14,10 @@ var _all: Array[Dictionary] = []   # tüm telsiz kayıtları (sahadaki ekip içi
 var _played: Dictionary = {}       # radio id -> true
 var _queue: Array[Dictionary] = []
 var _busy := false
+## Ekrana gelmiş ama oyuncunun henüz geçmediği mesajlar (Defter dahil).
+## Panel her bölgede yeniden kurulur; sıra burada durur ki bölge değişince kaybolmasın.
+## inbox[0] = şu an gösterilen mesaj.
+var inbox: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -23,6 +26,8 @@ func _ready() -> void:
 	EventBus.zone_entered.connect(func(_t: String) -> void: fire("game_start"))
 	EventBus.backyard_unlocked.connect(func() -> void: fire("backyard_unlocked"))
 	EventBus.game_won.connect(func() -> void: fire("game_won"))
+	EventBus.radio_message.connect(func(speaker: String, text: String) -> void:
+		inbox.append({"speaker": speaker, "text": text}))
 
 
 func _load_all() -> void:
@@ -74,10 +79,10 @@ func _pump() -> void:
 		return
 	_busy = true
 	await get_tree().create_timer(START_DELAY).timeout
+	# Hız yok: mesajlar panelde sıraya girer, oyuncu R ile tek tek geçer.
 	while not _queue.is_empty():
 		var item: Dictionary = _queue.pop_front()
 		EventBus.radio_message.emit(item["speaker"], item["text"])
-		await get_tree().create_timer(DELAY_BETWEEN).timeout
 	_busy = false
 
 
@@ -100,4 +105,5 @@ func team_in_zone(zone_key: String) -> Array[Dictionary]:
 func reset() -> void:
 	_played.clear()
 	_queue.clear()
+	inbox.clear()
 	_busy = false

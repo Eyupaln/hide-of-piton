@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="1_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="2_dialogue"]
 [ext_resource type="PackedScene" path="res://scenes/ui/radio_panel.tscn" id="3_radio"]
 [ext_resource type="PackedScene" path="res://scenes/ui/journal.tscn" id="4_journal"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="5_over"]
+[ext_resource type="Script" path="res://scenes/ui/touch_controls.gd" id="6_touch"]
 
 [node name="GameUI" type="Node"]
 
@@ -17,3 +18,6 @@
 [node name="Journal" parent="." instance=ExtResource("4_journal")]
 
 [node name="GameOver" parent="." instance=ExtResource("5_over")]
+
+[node name="TouchControls" type="CanvasLayer" parent="."]
+script = ExtResource("6_touch")

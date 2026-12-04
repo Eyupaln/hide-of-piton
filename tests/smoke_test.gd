@@ -25,6 +25,8 @@ func _ready() -> void:
 	await _check_deduction()
 	await _check_facing()
 	await _check_team()
+	await _check_radio_manual()
+	await _check_touch()
 
 	print("\n=== SMOKE %s (%d hata) ===" % ["OK" if failures == 0 else "FAIL", failures])
 	get_tree().quit(0 if failures == 0 else 1)
@@ -464,4 +466,110 @@ func _check_team() -> void:
 	ui.queue_free()
 	await get_tree().process_frame
 	Radio.reset()
+	gs.reset()
+
+
+## Telsiz kendiliğinden geçmez: oyuncu R / tık ile ilerletir.
+func _check_radio_manual() -> void:
+	Radio.reset()
+	var ui: Node = load("res://scenes/ui/game_ui.tscn").instantiate()
+	add_child(ui)
+	await get_tree().process_frame
+	var panel = ui.get_node("RadioPanel")
+	var bus := get_node("/root/EventBus")
+	bus.radio_message.emit("Eyyüp (Şef)", "bir")
+	bus.radio_message.emit("Eyyüp (Şef)", "iki")
+	bus.radio_message.emit("Eyyüp (Şef)", "üç")
+	if panel.pending() != 3:
+		_fail("Telsiz sırası 3 olmalı, %d" % panel.pending())
+	# Uzun süre beklese de kendiliğinden geçmemeli
+	for _i in 300:
+		await get_tree().process_frame
+	if panel.pending() != 3 or panel._text.text != "bir":
+		_fail("Telsiz kendiliğinden geçti")
+	panel.advance()
+	if panel._text.text != "iki":
+		_fail("R ile sonraki mesaja geçmedi")
+	# Bölge değişince (yeni GameUI) okunmamış mesajlar kaybolmamalı
+	ui.queue_free()
+	await get_tree().process_frame
+	ui = load("res://scenes/ui/game_ui.tscn").instantiate()
+	add_child(ui)
+	await get_tree().process_frame
+	panel = ui.get_node("RadioPanel")
+	if panel.pending() != 2 or panel._text.text != "iki" or not panel._root.visible:
+		_fail("Bölge değişince bekleyen telsiz mesajları kayboldu")
+	panel.advance()                    # yazı sürüyor -> önce tamamlanır
+	if panel._text.text != "iki" or panel.is_typing():
+		_fail("Yazı sürerken R önce satırı tamamlamalı")
+	panel.advance()
+	panel._text.visible_characters = -1
+	panel.advance()
+	if panel.pending() != 0 or panel._root.visible:
+		_fail("Son mesajdan sonra telsiz kapanmalı")
+	ui.queue_free()
+	await get_tree().process_frame
+	Radio.reset()
+
+
+## Telefon kontrolleri: joystick yürütür, düğme eylem gönderir,
+## düğmeye dokunmak diyalogu iki kez ilerletmez.
+func _check_touch() -> void:
+	gs.reset()
+	Radio.reset()
+	var ui: Node = load("res://scenes/ui/game_ui.tscn").instantiate()
+	add_child(ui)
+	await get_tree().process_frame
+	var tc = ui.get_node("TouchControls")
+	tc._enabled = true
+	tc.visible = true
+	await get_tree().process_frame
+
+	# Joystick: sol alttan sağa sürükle -> sağa yürüme
+	var start: Vector2 = tc._home()
+	tc._on_press(0, start)
+	tc._move_knob(start + Vector2(30, 0))
+	var v := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if v.x < 0.9 or absf(v.y) > 0.1:
+		_fail("Joystick sağa itince yön %s" % v)
+	tc._on_release(0)
+	v = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if v != Vector2.ZERO:
+		_fail("Joystick bırakınca oyuncu durmadı: %s" % v)
+
+	# Eylem düğmesi E gibi
+	var action_pos: Vector2 = tc._buttons["action"].sprite.position
+	if not tc.owns_point(action_pos):
+		_fail("Eylem düğmesi dokunmayı sahiplenmiyor")
+	tc._on_press(1, action_pos)
+	await get_tree().process_frame
+	if not Input.is_action_pressed("interact"):
+		_fail("Eylem düğmesi interact göndermedi")
+	tc._on_release(1)
+	await get_tree().process_frame
+	if Input.is_action_pressed("interact"):
+		_fail("Eylem düğmesi bırakılınca interact basılı kaldı")
+
+	# Diyalog açıkken joystick gizli, çarpı görünür; düğmedeki tıklama diyalogu geçmez
+	var box = get_tree().get_first_node_in_group("dialogue_box")
+	box.start(null, "Test", ["bir", "iki"])
+	await get_tree().process_frame
+	if tc._base.visible or not tc._buttons["back"].sprite.visible:
+		_fail("Diyalogda joystick gizlenmeli, çarpı görünmeli")
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	click.position = action_pos
+	box.text_label.visible_characters = box.text_label.get_total_character_count()
+	box._unhandled_input(click)
+	if box._index != 0:
+		_fail("Düğmeye dokunmak diyalogu ayrıca ilerletti")
+	click.position = Vector2(240, 60)          # boş yere dokunmak ilerletir
+	box._unhandled_input(click)
+	if box._index != 1:
+		_fail("Ekrana dokunmak diyalogu ilerletmedi")
+	box._close()
+	await get_tree().process_frame
+	ui.queue_free()
+	await get_tree().process_frame
 	gs.reset()

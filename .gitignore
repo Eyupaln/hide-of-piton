@@ -21,3 +21,6 @@ __pycache__/
 # Editör
 .vscode/
 .idea/
+
+# Derleme ciktisi (APK)
+build/

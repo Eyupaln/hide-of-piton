@@ -18,6 +18,7 @@ config/name="Kayıp Piton: Hayvanat Bahçesi Dedektifi"
 config/description="Top-down 2D dedektif oyunu. Hayvanat bahçesinden kaçan pitonu bul."
 run/main_scene="res://scenes/zones/zone_entrance.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/quit_on_go_back=false
 
 [autoload]
 
@@ -35,11 +36,16 @@ window/size/viewport_height=270
 window/size/window_width_override=1440
 window/size/window_height_override=810
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
 
 [gui]
 
 theme/custom="res://art/ui/ui_theme.tres"
 
 [rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 
 textures/canvas_textures/default_texture_filter=0

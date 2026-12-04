@@ -1,10 +1,10 @@
 {
   "id": "radio_T1",
-  "speaker": "Eyyüp",
+  "speaker": "Musa",
   "role": "Şef",
   "trigger": "game_start",
   "messages": [
-    "Dedektif Musa, Zeytin bu sabah 09:00'da kayboldu.",
+    "Dedektif Eyyüp, Zeytin bu sabah 09:00'da kayboldu.",
     "Ekip bölgelere dağıldı. Defterini aç, ipuçlarını yaz.",
     "5 sağlam ipucu bulmadan arka bahçe kapısı açılmaz."
   ],

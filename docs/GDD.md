@@ -67,13 +67,13 @@ Oyunda 18 sınıf arkadaşı karakter olarak yer alır, hepsini ben yazarım: 6'
 
 ### Telsiz ekibi (6 kişi)
 
-Oyuncunun canlandırdığı dedektif: **Musa**.
+Oyuncunun canlandırdığı dedektif: **Eyyüp**.
 
 Ekip sahada da gezinir; E ile konuşulur. Telsiz mesajı gelmeden önce kendi işinden bahseder, geldikten sonra telsizde söylediğini yüz yüze tekrarlar (mini oyun ve ipucu yok). Konum ve satırlar `data/radio_TX.json` içindeki `field` alanında.
 
 | # | Rol | Telsizde görevi | Arkadaş | Sahada |
 | --- | --- | --- | --- | --- |
-| T1 | Merkez / Şef | Görev verir, baskı kurar | Eyyüp | Giriş |
+| T1 | Merkez / Şef | Görev verir, baskı kurar | Musa | Giriş |
 | T2 | İzci | Ayak izi bulur, bazen yanlış yön söyler | Mehemmed | Sürüngenler |
 | T3 | Veteriner | Pitonun davranışını anlatır | Aysel | Sürüngenler |
 | T4 | Güvenlik | Kamera kaydından haber getirir | Kenan | Giriş |

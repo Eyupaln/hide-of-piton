@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-## Telsiz ekibinden biri (Eyyüp, Mehemmed, Aysel, Kenan, Halit, Bilal), sahada.
+## Telsiz ekibinden biri (Musa, Mehemmed, Aysel, Kenan, Halit, Bilal), sahada.
 ## Evinin çevresinde gezinir. Oyuncu yaklaşınca durur, ona döner, E ile konuşulur.
 ## Mini oyun ya da ipucu yok: telsizde söylediğini yüz yüze anlatır.
 ##
@@ -69,12 +69,13 @@ func _ready() -> void:
 	detect.body_exited.connect(_on_body_exited)
 
 	_key_icon = Sprite2D.new()
-	_key_icon.texture = load("res://art/ui/icon_key_e.png")
-	_key_icon.position = Vector2(0, -36)
+	_key_icon.texture = Controls.interact_icon()
+	_key_icon.position = Vector2(0, -45)
 	_key_icon.z_index = 4096
 	_key_icon.hide()
 	add_child(_key_icon)
 
+	NameTag.make(self, str(data.get("speaker", "Ekip")), NameTag.TEAM_COLOR)
 	_pause = randf_range(0.5, 2.0)
 	_target = home
 

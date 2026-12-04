@@ -47,6 +47,8 @@ static func _tex(c: int, r: int) -> AtlasTexture:
 		var t := AtlasTexture.new()
 		t.atlas = _sheet
 		t.region = Rect2(c * STRIDE, r * STRIDE, 16, 16)
+		# Telefonda kesirli ölçekte komşu karonun/boşluğun sızmasını (çizgileri) önler.
+		t.filter_clip = true
 		_cache[key] = t
 	return _cache[key]
 

@@ -31,7 +31,7 @@ var _start_ms := 0
 var refutations: Dictionary = {}
 var npc_names: Dictionary = {}
 
-const PLAYER_NAME := "Musa"
+const PLAYER_NAME := "Eyyüp"
 
 var correct_location := "sera"
 var locations := ["sera", "kafe_arkasi", "kaya_havuzu"]
@@ -129,7 +129,8 @@ func add_clue(npc_id: String, clue: String, is_red_herring: bool = false) -> voi
 		EventBus.clue_found.emit(npc_id, clue)
 	if found_contradictions().size() > before:
 		EventBus.radio_message.emit("Defter",
-				"İki ifade birbiriyle çelişiyor! Defteri aç (Tab) ve hangisinin yalan olduğuna karar ver.")
+				Controls.hint("İki ifade birbiriyle çelişiyor! Defteri aç (Tab) ve hangisinin yalan olduğuna karar ver.",
+					"İki ifade birbiriyle çelişiyor! Defteri aç ve hangisinin yalan olduğuna karar ver."))
 	_check_unlock()
 
 

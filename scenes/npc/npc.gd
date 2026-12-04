@@ -68,16 +68,17 @@ func _id() -> String:
 
 func _make_markers() -> void:
 	bubble.text = ""
+	NameTag.make(self, str(data.get("name", fallback_name)))
 	_key_icon = Sprite2D.new()
-	_key_icon.texture = load("res://art/ui/icon_key_e.png")
-	_key_icon.position = Vector2(0, -36)
+	_key_icon.texture = Controls.interact_icon()
+	_key_icon.position = Vector2(0, -45)
 	_key_icon.z_index = 4096
 	_key_icon.hide()
 	add_child(_key_icon)
 
 	_status = Label.new()
 	_status.text = "!"
-	_status.position = Vector2(-6, -46)
+	_status.position = Vector2(-6, -56)
 	_status.size = Vector2(12, 14)
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status.add_theme_font_size_override("font_size", 13)
@@ -99,7 +100,7 @@ func _update_markers() -> void:
 func _process(delta: float) -> void:
 	if _status and _status.visible:
 		_t += delta
-		_status.position.y = -46.0 + roundf(sin(_t * 4.0) * 1.5)
+		_status.position.y = -56.0 + roundf(sin(_t * 4.0) * 1.5)
 
 
 func _load_frames() -> void:

@@ -27,7 +27,7 @@ func _ready() -> void:
 	GameState.ui_blocking = true
 	_build()
 	_fit_card.call_deferred()
-	_focus_first.call_deferred()
+	# İlk şıkka otomatik odak verilmez: sarı çerçeve "seçilmiş" gibi görünüyordu.
 
 
 ## Kartı içeriğe göre boyutla; ekrandan uzunsa ekrana sığdırıp kaydır.
@@ -110,8 +110,9 @@ func _panel(title_text: String, prompt_text: String = "", min_width: float = 380
 	close.name = "CloseButton"
 	close.icon = load("res://art/ui/icon_close.png")
 	close.flat = true
-	close.tooltip_text = "Kapat (Esc)"
-	close.custom_minimum_size = Vector2(20, 20)
+	close.tooltip_text = Controls.hint("Kapat (Esc)", "Kapat")
+	close.custom_minimum_size = Vector2(28, 28) if Controls.is_touch() else Vector2(20, 20)
+	close.expand_icon = Controls.is_touch()   # telefonda parmakla rahat basılsın
 	close.focus_mode = Control.FOCUS_NONE
 	close.pressed.connect(func() -> void: _close(false))
 	head.add_child(close)

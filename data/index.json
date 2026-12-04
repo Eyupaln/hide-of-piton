@@ -88,7 +88,7 @@
   "radio": [
     {
       "id": "radio_T1",
-      "name": "Eyyüp",
+      "name": "Musa",
       "role": "Şef"
     },
     {
@@ -140,7 +140,7 @@
     ]
   },
   "player": {
-    "name": "Musa",
+    "name": "Eyyüp",
     "role": "Dedektif"
   }
 }

@@ -85,7 +85,7 @@ func _show(won: bool) -> void:
 	if won:
 		_title.text = "DAVA ÇÖZÜLDÜ"
 		_title.add_theme_color_override("font_color", Color(0.55, 0.95, 0.6))
-		_text.text = "Zeytin serada, sıcak taşların üstünde uyuyor. Telsizde Eyyüp: \"İyi iş, Dedektif %s.\"" % GameState.PLAYER_NAME
+		_text.text = "Zeytin serada, sıcak taşların üstünde uyuyor. Telsizde Musa: \"İyi iş, Dedektif %s.\"" % GameState.PLAYER_NAME
 	else:
 		_title.text = "DAVA KAPANDI"
 		_title.add_theme_color_override("font_color", Color(1, 0.55, 0.5))

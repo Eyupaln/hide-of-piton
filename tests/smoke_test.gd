@@ -398,7 +398,7 @@ func _check_team() -> void:
 	gs.reset()
 	Radio.reset()
 	var expect := {
-		"entrance": ["Eyyüp", "Kenan"], "cafe": ["Bilal"],
+		"entrance": ["Musa", "Kenan"], "cafe": ["Bilal"],
 		"animals": ["Mehemmed", "Aysel"], "backyard": ["Halit"],
 	}
 	var total := 0
@@ -477,9 +477,9 @@ func _check_radio_manual() -> void:
 	await get_tree().process_frame
 	var panel = ui.get_node("RadioPanel")
 	var bus := get_node("/root/EventBus")
-	bus.radio_message.emit("Eyyüp (Şef)", "bir")
-	bus.radio_message.emit("Eyyüp (Şef)", "iki")
-	bus.radio_message.emit("Eyyüp (Şef)", "üç")
+	bus.radio_message.emit("Musa (Şef)", "bir")
+	bus.radio_message.emit("Musa (Şef)", "iki")
+	bus.radio_message.emit("Musa (Şef)", "üç")
 	if panel.pending() != 3:
 		_fail("Telsiz sırası 3 olmalı, %d" % panel.pending())
 	# Uzun süre beklese de kendiliğinden geçmemeli
@@ -550,24 +550,31 @@ func _check_touch() -> void:
 	if Input.is_action_pressed("interact"):
 		_fail("Eylem düğmesi bırakılınca interact basılı kaldı")
 
-	# Diyalog açıkken joystick gizli, çarpı görünür; düğmedeki tıklama diyalogu geçmez
+	# Diyalog açıkken tüm kontroller gizli (diyalogun altında kalır)
 	var box = get_tree().get_first_node_in_group("dialogue_box")
-	box.start(null, "Test", ["bir", "iki"])
+	box.start(null, "Test", ["bir", "iki", "üç"])
 	await get_tree().process_frame
-	if tc._base.visible or not tc._buttons["back"].sprite.visible:
-		_fail("Diyalogda joystick gizlenmeli, çarpı görünmeli")
+	for id in tc._buttons:
+		if tc._buttons[id].sprite.visible:
+			_fail("Diyalog açıkken '%s' düğmesi görünmemeli" % id)
+	if tc._base.visible or tc.owns_point(action_pos):
+		_fail("Diyalog açıkken joystick gizlenmeli")
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
-	click.position = action_pos
-	box.text_label.visible_characters = box.text_label.get_total_character_count()
-	box._unhandled_input(click)
-	if box._index != 0:
-		_fail("Düğmeye dokunmak diyalogu ayrıca ilerletti")
 	click.position = Vector2(240, 60)          # boş yere dokunmak ilerletir
+	box.text_label.visible_characters = box.text_label.get_total_character_count()
 	box._unhandled_input(click)
 	if box._index != 1:
 		_fail("Ekrana dokunmak diyalogu ilerletmedi")
+	# Kutunun kendisine dokunmak da ilerletir (panel dokunmayı yutmamalı)
+	box.text_label.visible_characters = box.text_label.get_total_character_count()
+	box._on_panel_input(click)
+	if box._index != 2:
+		_fail("Diyalog kutusuna dokunmak diyalogu ilerletmedi")
+	for c in box.get_node("Root/Panel").find_children("*", "Control", true, false):
+		if (c as Control).mouse_filter != Control.MOUSE_FILTER_IGNORE:
+			_fail("Diyalog kutusunda dokunmayı yutan öğe: %s" % c.name)
 	box._close()
 	await get_tree().process_frame
 	ui.queue_free()

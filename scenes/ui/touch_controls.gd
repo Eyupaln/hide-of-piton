@@ -1,7 +1,8 @@
 extends CanvasLayer
 
 ## Telefon kontrolleri: sol altta joystick, sağ altta düğmeler.
-## Yalnızca dokunmatik ekranda görünür (masaüstünde denemek için: godot -- --touch).
+## Yalnızca telefonda görünür (masaüstünde denemek için: godot -- --touch).
+## Defter, diyalog ya da mini oyun açıkken hepsi gizlenir; onların kendi düğmeleri var.
 ##
 ## Joystick hareket eylemlerini (move_*) gücüyle birlikte basar; oyuncu
 ## Input.get_vector ile okuduğu için klavyeyle aynı yoldan yürür.
@@ -9,10 +10,10 @@ extends CanvasLayer
 ##   büyük yeşil  -> interact (E)     konuş / incele / devam
 ##   defter       -> journal (Tab)
 ##   telsiz       -> radio_next (R)   yalnız bekleyen mesaj varken
-##   çarpı        -> pause (Esc)      yalnız diyalog/defter açıkken
-## Telefonun geri tuşu da Esc gibi davranır (oyundan çıkmaz).
+## Telefonun geri tuşu Esc gibi davranır (oyundan çıkmaz).
 
-const JOY_RADIUS := 22.0        # topuzun gidebileceği en uzak mesafe
+const JOY_RADIUS := 30.0        # topuzun gidebileceği en uzak mesafe
+const EDGE := 14.0              # ekran kenarından (ve kamera deliğinden) boşluk
 const DEADZONE := 0.2
 const MOVE_ACTIONS := ["move_left", "move_right", "move_up", "move_down"]
 
@@ -28,28 +29,15 @@ var _enabled := false
 func _ready() -> void:
 	layer = 20
 	add_to_group("touch_controls")
-	_enabled = DisplayServer.is_touchscreen_available() \
-		or OS.has_feature("mobile") \
-		or "--touch" in OS.get_cmdline_user_args()
+	_enabled = Controls.is_touch()
 	_base = _sprite("res://art/ui/joy_base.png")
 	_knob = _sprite("res://art/ui/joy_knob.png")
-	_add_button("action", "res://art/ui/touch_action.png", "interact", 17.0)
-	_add_button("journal", "res://art/ui/touch_journal.png", "journal", 13.0)
-	_add_button("radio", "res://art/ui/touch_radio.png", "radio_next", 13.0)
-	_add_button("back", "res://art/ui/touch_back.png", "pause", 13.0)
+	_add_button("action", "res://art/ui/touch_action.png", "interact", 24.0)
+	_add_button("journal", "res://art/ui/touch_journal.png", "journal", 18.0)
+	_add_button("radio", "res://art/ui/touch_radio.png", "radio_next", 18.0)
 	visible = _enabled
 	get_viewport().size_changed.connect(_layout)
 	_layout()
-	if _enabled:
-		_make_room.call_deferred()
-
-
-## Diyalog kutusu ekranın altında; sağdaki düğmeler yazının üstüne binmesin.
-func _make_room() -> void:
-	var box := get_tree().get_first_node_in_group("dialogue_box")
-	if box and box.has_node("Root/Panel"):
-		var panel: Control = box.get_node("Root/Panel")
-		panel.offset_right = minf(panel.offset_right, -96.0)
 
 
 func _sprite(path: String) -> Sprite2D:
@@ -67,32 +55,48 @@ func _screen() -> Vector2:
 	return get_viewport().get_visible_rect().size
 
 
-func _layout() -> void:
+## Ekranın içi: kenar payı + kamera deliği / çentik payı.
+func _inner() -> Rect2:
 	var s := _screen()
+	var m: Dictionary = Controls.safe_margins(get_viewport())
+	var tl := Vector2(m["left"] + EDGE, m["top"] + EDGE)
+	var br := Vector2(s.x - m["right"] - EDGE, s.y - m["bottom"] - EDGE)
+	return Rect2(tl, br - tl)
+
+
+func _layout() -> void:
+	var r := _inner()
 	_joy_center = _home()
 	if _joy_touch == -1:
 		_base.position = _joy_center
 		_knob.position = _joy_center
-	_buttons["action"].sprite.position = Vector2(s.x - 32, s.y - 36)
-	_buttons["journal"].sprite.position = Vector2(s.x - 24, s.y - 80)
-	_buttons["radio"].sprite.position = Vector2(s.x - 66, s.y - 66)
-	_buttons["back"].sprite.position = Vector2(s.x - 76, s.y - 24)
+	var action := Vector2(r.end.x - 24, r.end.y - 24)
+	_buttons["action"].sprite.position = action
+	_buttons["journal"].sprite.position = action + Vector2(0, -52)
+	_buttons["radio"].sprite.position = action + Vector2(-52, 0)
 
 
 func _home() -> Vector2:
-	return Vector2(46, _screen().y - 46)
+	var r := _inner()
+	return Vector2(r.position.x + 40, r.end.y - 40)
 
 
 func _process(_delta: float) -> void:
 	if not _enabled:
 		return
+	# Defter / diyalog / mini oyun açıkken kontroller gizlenir (onların altında kalır).
 	var blocking := GameState.ui_blocking
 	_base.visible = not blocking
 	_knob.visible = not blocking
-	if blocking and _joy_touch != -1:
-		_release_joystick()
-	_buttons["back"].sprite.visible = blocking
-	_buttons["radio"].sprite.visible = not Radio.inbox.is_empty()
+	if blocking:
+		if _joy_touch != -1:
+			_release_joystick()
+		for id in _buttons:
+			if _buttons[id].touch != -1:
+				_on_release(_buttons[id].touch)
+	_buttons["action"].sprite.visible = not blocking
+	_buttons["journal"].sprite.visible = not blocking
+	_buttons["radio"].sprite.visible = not blocking and not Radio.inbox.is_empty()
 
 
 ## Bu nokta bir kontrolün üstünde mi? (Diyalog kutusu, dokunmadan doğan
@@ -142,8 +146,9 @@ func _on_press(index: int, p: Vector2) -> void:
 	if _base.visible and _joy_touch == -1 and _in_joy_zone(p):
 		_joy_touch = index
 		# Joystick parmağın değdiği yerde açılır (ekrandan taşmadan).
-		var s := _screen()
-		_joy_center = Vector2(clampf(p.x, 30, s.x - 30), clampf(p.y, 30, s.y - 30))
+		var r := _inner()
+		_joy_center = Vector2(clampf(p.x, r.position.x + 30, r.end.x - 30),
+				clampf(p.y, r.position.y + 30, r.end.y - 30))
 		_base.position = _joy_center
 		_move_knob(p)
 		get_viewport().set_input_as_handled()

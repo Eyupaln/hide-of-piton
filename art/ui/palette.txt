@@ -23,3 +23,5 @@ gray         #868686
   btn_pressed.png: 4
   btn_disabled.png: 4
   btn_focus.png: 4
+  journal_cover.png: 12
+  journal_page.png: sol 14, üst 6, sağ 6, alt 6 (orta döşenir)

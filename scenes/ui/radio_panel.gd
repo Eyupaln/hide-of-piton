@@ -43,6 +43,11 @@ func _build() -> void:
 	panel.offset_right = -8.0
 	panel.offset_top = 8.0
 	panel.offset_bottom = 78.0
+	var m: Dictionary = Controls.safe_margins(get_viewport())   # telefonda çentikten içeri
+	panel.offset_left -= m["right"]
+	panel.offset_right -= m["right"]
+	panel.offset_top += m["top"]
+	panel.offset_bottom += m["top"]
 	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	panel.theme_type_variation = &"RadioPanel"
 	_root.add_child(panel)
@@ -109,7 +114,7 @@ func _update_hint() -> void:
 	var waiting := Radio.inbox.size() - 1
 	var more := "" if waiting <= 0 else "   (+%d)" % waiting
 	var verb := "kapat" if waiting <= 0 else "devam"
-	_hint.text = "R / tık → %s%s" % [verb, more]
+	_hint.text = Controls.hint("R / tık → %s%s", "dokun → %s%s") % [verb, more]
 
 
 ## Gösterilen mesaj sayısı (bekleyenlerle birlikte). Testler için.

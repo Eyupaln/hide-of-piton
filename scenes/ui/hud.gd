@@ -40,7 +40,8 @@ func _icon(parent: Node, tex: Texture2D) -> TextureRect:
 func _make_bar() -> void:
 	label.hide()   # eski düz metin; testler/okuma için metni güncel tutuluyor
 	var panel := PanelContainer.new()
-	panel.position = Vector2(6, 4)
+	var m: Dictionary = Controls.safe_margins(get_viewport())
+	panel.position = Vector2(6 + m["left"], 4 + m["top"])   # telefonda kamera deliğinden içeri
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(panel)
 

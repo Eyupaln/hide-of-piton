@@ -62,7 +62,7 @@ CHARACTERS = [
     ("npc_12",  "bowl hair",   (0.75, 0.56, 0.42), (0.28, 0.28, 0.30), (0.12, 0.10, 0.10)),
     # Telsiz ekibi (hayvanat bahcesi personeli). Kaynakta 4 yonlu yuruyuste yalniz
     # "bowl hair" cizili; digerleri bos kalir. Ayrim sac rengi + is kiyafetiyle.
-    ("team_T1", "bowl hair", (0.80, 0.60, 0.46), (0.25, 0.38, 0.22), (0.42, 0.40, 0.40)),  # Eyyup, Sef
+    ("team_T1", "bowl hair", (0.80, 0.60, 0.46), (0.25, 0.38, 0.22), (0.42, 0.40, 0.40)),  # Musa, Sef
     ("team_T2", "bowl hair", (0.72, 0.52, 0.38), (0.62, 0.55, 0.35), (0.38, 0.24, 0.14)),  # Mehemmed, Izci
     ("team_T3", "bowl hair", (0.90, 0.72, 0.58), (0.92, 0.93, 0.95), (0.28, 0.17, 0.12)),  # Aysel, Veteriner
     ("team_T4", "bowl hair", (0.68, 0.48, 0.36), (0.16, 0.20, 0.32), (0.08, 0.08, 0.10)),  # Kenan, Guvenlik

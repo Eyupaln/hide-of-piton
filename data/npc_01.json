@@ -5,7 +5,7 @@
   "zone": "entrance",
   "is_red_herring": false,
   "dialogue": [
-    "Hoş geldin Dedektif Musa. Bu sabah her şey normaldi...",
+    "Hoş geldin Dedektif Eyyüp. Bu sabah her şey normaldi...",
     "Gişe bilgisayarım Python'la çalışıyor. Bana yardım et, kayıtları açayım."
   ],
   "minigame": "res://minigames/quiz.tscn",

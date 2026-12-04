@@ -92,15 +92,11 @@ func _show_question() -> void:
 	grid.add_theme_constant_override("h_separation", 4)
 	grid.add_theme_constant_override("v_separation", 4)
 	_body.add_child(grid)
-	var first: Button = null
 	for shown in _order.size():
 		var real := _order[shown]
 		var b := _button(grid, str(options[real]), func() -> void: _answer(real))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		if first == null:
-			first = b
-	if first and is_inside_tree():
-		first.grab_focus.call_deferred()
+	# Şıklara baştan odak verilmez; hiçbiri seçilmiş gibi görünmesin.
 	_fit_card.call_deferred()
 
 
@@ -126,7 +122,8 @@ func _answer(real_idx: int) -> void:
 func _add_next_button() -> void:
 	var last := index >= questions.size() - 1
 	var b := _button(_body, "Bitir ✓" if last else "Sonraki soru →", _next)
-	b.grab_focus.call_deferred()
+	if not Controls.is_touch():
+		b.grab_focus.call_deferred()   # masaüstünde E / Enter ile geçilsin
 	_fit_card.call_deferred()
 
 

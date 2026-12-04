@@ -55,7 +55,7 @@ func _process(delta: float) -> void:
 	if _marker.visible:
 		_t += delta
 		_marker.position.y = -40.0 + sin(_t * 3.0) * 2.0
-		_marker.text = "E" if _near else "?"
+		_marker.text = Controls.hint("E", "!") if _near else "?"
 
 
 func _on_body_entered(body: Node) -> void:
@@ -85,8 +85,10 @@ func interact() -> void:
 		_armed = true
 		if box:
 			box.start(self, title, [
-				"Zeytin burada mı? Emin değilsen önce defterine bak (Tab).",
-				"Aramak için tekrar E'ye bas. Yanlışsa 1 tahmin hakkın gider (kalan: %d)." % GameState.guesses_left,
+				Controls.hint("Zeytin burada mı? Emin değilsen önce defterine bak (Tab).",
+					"Zeytin burada mı? Emin değilsen önce defterine bak."),
+				Controls.hint("Aramak için tekrar E'ye bas.", "Aramak için büyütece tekrar dokun.")
+					+ " Yanlışsa 1 tahmin hakkın gider (kalan: %d)." % GameState.guesses_left,
 			])
 		return
 

@@ -3,6 +3,9 @@ extends Node2D
 ## Etrafta dolaşan süs hayvanı (Sunnyside: tavuk, inek, domuz, koyun, ördek, kuş).
 ## Ara sıra birkaç adım yürür, durur; yönüne göre döner. Oyunla etkileşimi yok.
 
+## Resmi sağa bakan hayvanlar (tools/build_zoo_animals.py, build_python_snake.py).
+const FACES_RIGHT := ["cat", "lion", "penguin", "monkey", "giraffe", "python"]
+
 var kind := "chicken"
 var radius := 40.0
 
@@ -43,7 +46,9 @@ func _wander() -> void:
 		return
 	var target := _home + Vector2(_rng.randf_range(-radius, radius), _rng.randf_range(-radius, radius) * 0.5)
 	# Sunnyside hayvanları sola bakar; sağa giderken aynalanır.
-	_spr.flip_h = target.x > position.x
+	# Sunnyside hayvanları sola, kodla çizdiklerimiz sağa bakar: yürüdüğü yöne dönsün.
+	var moving_right := target.x > position.x
+	_spr.flip_h = moving_right != (kind in FACES_RIGHT)
 	var t := create_tween()
 	t.tween_property(self, "position", target.round(), position.distance_to(target) / 14.0)
 	t.tween_interval(_rng.randf_range(1.5, 4.0))

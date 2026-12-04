@@ -6,33 +6,41 @@ extends "res://scenes/zones/zone.gd"
 const ANIMALS := "res://scenes/zones/zone_animals.tscn"
 
 const GAPS := [[0, 6, 5]]
+## Tasarım: yol doğuda seraya kıvrılır. Kuzeybatıda sebze tarhları, güneyde
+## gölet, inek ağılı ve değirmen: çalışan bir bahçe görüntüsü.
 const LAYOUT := [
-	["dirt", 0, 7, 25, 2],
-	["dirt", 22, 5, 3, 4],
-	["house", 18, 1, 10, "teal", 4, ""],
-	["bed", 2, 2, 4, 3, "red"],
-	["bed", 7, 2, 4, 3, "white"],
-	["bed", 2, 11, 4, 3, "blue"],
-	["bed", 7, 11, 4, 3, "red"],
-	["pool", 12, 11, 5, 4],
-	["hedge", 12, 2, 5, "light"],
-	["hedge", 12, 3, 5, "dark"],
-	["barrel", 620, 300, 0],
-	["barrel", 650, 305, 1],
-	["sign", 620, 300, "SERA"],
-	["bush", 340, 320, 0],
-	["bush", 860, 380, 1],
-	["tree", 900, 470, 3],
-	["tree", 640, 500, 5],
+	["dirt", 0, 7, 25, 2],             # ana yol
+	["dirt", 21, 6, 5, 3],             # sera önü
+	["house", 21, 2, 5, "green", 3, ""],  # sera
+	["bed", 2, 3, 4, 2],
+	["bed", 7, 3, 4, 2],
+	["bed", 2, 5, 4, 1],
+	["bed", 7, 5, 4, 1],
+	["flowers", 420, 150, 10, 30],
+	["grove", 560, 110, 4],
+	["bed", 2, 11, 3, 2],
+	["bed", 6, 11, 3, 2],
+	["water", 12, 11, 5, 3],
+	["animal", 470, 400, "duck", 18.0],
+	["pen", 19, 11, 6, 3],
+	["animal", 660, 410, "lion", 20.0],
+	["animal", 740, 420, "lion", 16.0],
+	["sign", 760, 335, "ASLANLAR"],
+	["lamp", 330, 300],
+	["lamp", 560, 300],
+	["animal", 250, 320, "cat", 40.0],
+	["windmill", 870, 480],
+	["flowers", 300, 480, 8, 30],
+	["sign", 660, 300, "SERA"],
 ]
 
 
 func _build() -> void:
 	build_map(LAYOUT, GAPS)
 
-	add_npc(Vector2(210, 328), "npc_09")
-	add_npc(Vector2(400, 330), "npc_11")
-	add_npc(Vector2(680, 345), "npc_12")
+	add_npc(Vector2(210, 318), "npc_09")    # bahçıvan, tarhların yanında
+	add_npc(Vector2(380, 318), "npc_11")    # sokak sanatçısı
+	add_npc(Vector2(600, 318), "npc_12")    # şüpheli ziyaretçi
 
 	add_search_spot(Vector2(752, 212), "sera", "Sera")
 

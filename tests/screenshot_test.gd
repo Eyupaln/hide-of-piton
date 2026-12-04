@@ -7,10 +7,10 @@ extends Node
 const OUT_DIR := "C:/Users/eypal/AppData/Local/Temp/opencode/shots"
 
 const ZONES := [
-	["entrance", "res://scenes/zones/zone_entrance.tscn", Vector2(240, 220)],
-	["cafe", "res://scenes/zones/zone_cafe.tscn", Vector2(180, 230)],
-	["animals", "res://scenes/zones/zone_animals.tscn", Vector2(230, 210)],
-	["backyard", "res://scenes/zones/zone_backyard.tscn", Vector2(300, 170)],
+	["entrance", "res://scenes/zones/zone_entrance.tscn", Vector2(240, 270)],
+	["cafe", "res://scenes/zones/zone_cafe.tscn", Vector2(480, 270)],
+	["animals", "res://scenes/zones/zone_animals.tscn", Vector2(480, 270)],
+	["backyard", "res://scenes/zones/zone_backyard.tscn", Vector2(560, 270)],
 ]
 
 var failures := 0
@@ -43,7 +43,10 @@ func _ready() -> void:
 			current.queue_free()
 			await get_tree().process_frame
 		current = scene
-		await _settle(40)
+		var rp := scene.get_node_or_null("GameUI/RadioPanel")
+		if rp is CanvasLayer:
+			rp.hide()   # harita incelemesinde telsiz balonu görünmesin
+		await _settle(160)
 
 		var player := scene.get_node_or_null("Player")
 		if player != null:

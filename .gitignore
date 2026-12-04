@@ -27,3 +27,8 @@ build/
 
 # Gemini portre kaynaklari (2048px JPG, buyuk). Oyundakiler: art/portraits/
 oyuncularınportresi/
+
+# Araçların kontrol resimleri (oyuna girmez)
+art/_*_preview.png
+art/_*_preview.png.import
+art/tiles/sunnyside_16px.png.import

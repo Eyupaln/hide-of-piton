@@ -5,13 +5,23 @@ extends CanvasLayer
 ## (mini oyun açılmaz; NPC'ye tekrar E ile dönülür).
 ## Telefonda: kutuya ya da ekrana dokununca ilerler, köşedeki çarpı konuşmadan çıkar.
 
-const CPS := 45.0
+## Daktilo: saniyede 35 harf; noktalamada kısa nefes (Stardew tarzı).
+const CPS := 35.0
+const PAUSE := {",": 0.10, ";": 0.12, ":": 0.12, ".": 0.28, "!": 0.28, "?": 0.28, "…": 0.35}
+## Yazı sesi: her harfte değil, her BLIP_EVERY harfte bir; çok sık çalmasın diye en az BLIP_GAP sn.
+const BLIP_EVERY := 2
+const BLIP_GAP := 0.06
 
 var _lines: Array = []
 var _index := 0
 var _active := false
 var _npc: Node = null
-var _typed := 0.0
+var _wait := 0.0          # sonraki harfe kalan süre
+var _plain := ""          # gösterilen satırın düz metni (noktalama için)
+var _letters := 0         # sesli harf sayacı
+var _last_blip := 0.0
+var _clock := 0.0
+var _blip: AudioStreamPlayer
 
 @onready var name_label: Label = $Root/Panel/Margin/VBox/NameLabel
 @onready var text_label: RichTextLabel = $Root/Panel/Margin/VBox/TextLabel
@@ -34,6 +44,34 @@ func _ready() -> void:
 	panel.gui_input.connect(_on_panel_input)
 	_make_portrait()
 	_make_close_button()
+	_make_blip()
+
+
+## Kısa, yumuşak kare dalga "bip" (ses dosyası gerekmez, kodla üretilir).
+func _make_blip() -> void:
+	var rate := 22050
+	var length := int(rate * 0.045)
+	var data := PackedByteArray()
+	data.resize(length * 2)
+	for i in length:
+		var t := float(i) / rate
+		var env := (1.0 - float(i) / length) ** 2       # hızla sönen
+		var v := (1.0 if fmod(t * 520.0, 1.0) < 0.5 else -1.0) * env * 0.35
+		data.encode_s16(i * 2, int(v * 32767.0))
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = rate
+	wav.stereo = false
+	wav.data = data
+	_blip = AudioStreamPlayer.new()
+	_blip.stream = wav
+	_blip.volume_db = -16.0
+	add_child(_blip)
+
+
+## Her konuşanın sesi biraz farklı perdede (adından hesaplanır, hep aynı kalır).
+func _voice_pitch(speaker: String) -> float:
+	return 0.8 + float(absi(speaker.hash()) % 100) / 100.0 * 0.5
 
 
 ## Konuşanın portresi, metnin solunda (art/portraits/<id>.png).
@@ -154,17 +192,56 @@ func dialogue_text() -> String:
 func _show_line() -> void:
 	text_label.text = str(_lines[_index])
 	text_label.visible_characters = 0
-	_typed = 0.0
+	_plain = text_label.get_parsed_text()
+	_wait = 1.0 / CPS          # ilk harf bir adım sonra
+	_letters = 0
+	_blip.pitch_scale = _voice_pitch(name_label.text)
 	hint_label.text = Controls.hint("E / tık → devam     Esc → çık", "dokun → devam")
 
 
+## Yazı hâlâ akıyor mu?
+func is_typing() -> bool:
+	var v := text_label.visible_characters
+	return v != -1 and v < text_label.get_total_character_count()
+
+
 func _process(delta: float) -> void:
+	_clock += delta
 	if not _active:
 		return
+	if not is_typing():
+		_portrait.position.y = 2.0
+		return
+	_wait -= delta
 	var total := text_label.get_total_character_count()
-	if text_label.visible_characters < total:
-		_typed += CPS * delta
-		text_label.visible_characters = int(_typed)
+	while _wait <= 0.0001 and text_label.visible_characters < total:
+		var i := text_label.visible_characters
+		text_label.visible_characters = i + 1
+		var c := _plain[i] if i < _plain.length() else ""
+		_wait += 1.0 / CPS + _pause_after(i)
+		_sound(c)
+	# Konuşurken portre hafifçe zıplar
+	_portrait.position.y = 1.0 if int(_clock * 8.0) % 2 == 0 else 2.0
+
+
+## Noktalamadan sonra kısa bekleme; "09:00", "3.5" ya da "..." ortasında beklemez.
+func _pause_after(i: int) -> float:
+	var c := _plain[i] if i < _plain.length() else ""
+	if not PAUSE.has(c):
+		return 0.0
+	var next := _plain[i + 1] if i + 1 < _plain.length() else " "
+	return PAUSE[c] if next in [" ", "\n", "\"", "'"] else 0.0
+
+
+func _sound(c: String) -> void:
+	if c.strip_edges() == "" or PAUSE.has(c):
+		return
+	_letters += 1
+	if _letters % BLIP_EVERY != 0 or _clock - _last_blip < BLIP_GAP:
+		return
+	_last_blip = _clock
+	_blip.pitch_scale = _voice_pitch(name_label.text) * randf_range(0.96, 1.04)
+	_blip.play()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -200,10 +277,10 @@ func cancel() -> void:
 		_npc.on_dialogue_cancelled()
 
 
+## Yazı akıyorsa tamamını göster; bittiyse sonraki satıra geç.
 func _advance() -> void:
-	var total := text_label.get_total_character_count()
-	if text_label.visible_characters < total:
-		text_label.visible_characters = total
+	if is_typing():
+		text_label.visible_characters = text_label.get_total_character_count()
 		return
 
 	_index += 1

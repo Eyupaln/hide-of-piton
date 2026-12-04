@@ -23,6 +23,8 @@ func _ready() -> void:
 		cam.limit_top = 0
 		cam.limit_right = int(map_size.x)
 		cam.limit_bottom = int(map_size.y)
+		# Oyuncu ekranın altına yakın dursun: üstteki evler ve gökyüzü görünsün.
+		cam.offset = Vector2(0, -60)
 
 	_build()
 	_spawn_team()

@@ -69,15 +69,24 @@ func _make_bar() -> void:
 
 func _make_zone_label() -> void:
 	_zone_label = Label.new()
-	_zone_label.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_zone_label.offset_top = 30.0
-	_zone_label.offset_bottom = 52.0
+	_zone_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_zone_label.offset_left = -120.0
+	_zone_label.offset_right = 120.0
+	_zone_label.offset_top = 218.0
+	_zone_label.offset_bottom = 242.0
 	_zone_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_zone_label.add_theme_font_size_override("font_size", 15)
+	_zone_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_zone_label.add_theme_font_size_override("font_size", 11)
 	_zone_label.add_theme_color_override("font_color", Color(1, 0.87, 0.5))
 	_zone_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
 	_zone_label.add_theme_constant_override("shadow_offset_x", 1)
 	_zone_label.add_theme_constant_override("shadow_offset_y", 1)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.07, 0.06, 0.05, 0.72)
+	sb.set_corner_radius_all(6)
+	sb.content_margin_left = 10.0
+	sb.content_margin_right = 10.0
+	_zone_label.add_theme_stylebox_override("normal", sb)
 	_zone_label.modulate.a = 0.0
 	add_child(_zone_label)
 

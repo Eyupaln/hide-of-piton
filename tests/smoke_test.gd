@@ -28,6 +28,7 @@ func _ready() -> void:
 	await _check_radio_manual()
 	await _check_touch()
 	await _check_portraits()
+	await _check_typewriter()
 
 	print("\n=== SMOKE %s (%d hata) ===" % ["OK" if failures == 0 else "FAIL", failures])
 	get_tree().quit(0 if failures == 0 else 1)
@@ -621,6 +622,53 @@ func _check_portraits() -> void:
 		await get_tree().process_frame
 	npc.queue_free()
 	member.queue_free()
+	ui.queue_free()
+	await get_tree().process_frame
+	gs.reset()
+
+
+## Stardew tarzı yazı: harf harf gelir, noktalamada durur, dokununca tamamı gelir,
+## sonra sonraki satıra geçer.
+func _check_typewriter() -> void:
+	gs.reset()
+	var ui: Node = load("res://scenes/ui/game_ui.tscn").instantiate()
+	add_child(ui)
+	await get_tree().process_frame
+	var box = get_tree().get_first_node_in_group("dialogue_box")
+	box.set_process(false)                 # zamanı testte elle ilerletiyoruz
+	box.start(null, "Test", ["Merhaba, saat 09:00... Tamam.", "ikinci"])
+	var step: float = 1.0 / box.CPS
+	if box.text_label.visible_characters != 0:
+		_fail("Diyalog açılınca metin görünmemeli")
+	box._process(step)
+	if box.text_label.visible_characters != 1:
+		_fail("Her adımda bir harf gelmeli, %d geldi" % box.text_label.visible_characters)
+	for _i in 7:                           # "Merhaba," virgüle kadar
+		box._process(step)
+	if box.text_label.visible_characters != 8:
+		_fail("Virgüle gelinmedi: %d" % box.text_label.visible_characters)
+	box._process(step)
+	if box.text_label.visible_characters != 8:
+		_fail("Virgülden sonra kısa duraklama olmalı")
+	box._process(box.PAUSE[","])
+	if box.text_label.visible_characters != 9:
+		_fail("Duraklamadan sonra yazı devam etmeli")
+	# "09:00" ve "..." ortasında beklemez
+	if box._pause_after(16) != 0.0 or box._pause_after(19) != 0.0:
+		_fail("Saat ve üç nokta ortasında duraklamamalı")
+	if box._pause_after(21) <= 0.0:
+		_fail("Üç noktanın sonunda duraklamalı")
+	if box._letters < 3:
+		_fail("Yazı sesi sayacı ilerlemedi")
+	# Dokun: yazı akıyorsa tamamı gelir, satır değişmez
+	box._advance()
+	if box.is_typing() or box._index != 0:
+		_fail("Dokununca satırın tamamı gelmeli")
+	box._advance()
+	if box._index != 1 or box.text_label.visible_characters != 0:
+		_fail("Tamamı görünürken dokununca sonraki satıra geçmeli")
+	box._close()
+	box.set_process(true)
 	ui.queue_free()
 	await get_tree().process_frame
 	gs.reset()

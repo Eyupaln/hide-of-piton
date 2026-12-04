@@ -114,3 +114,8 @@ func on_dialogue_cancelled() -> void:
 ## DialogueBox kapanınca çağırır; aynı E basışı tekrar tetiklemesin.
 func on_dialogue_finished() -> void:
 	_cooldown = 0.25
+
+
+## Arama noktasında konuşan dedektifin kendisi.
+func portrait_id() -> String:
+	return "player"

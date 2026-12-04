@@ -263,13 +263,17 @@ def icon_heart(full: bool):
 
 
 def portrait_frame():
-    """48x48 portre için 52x52 çerçeve (ortası boş)."""
-    im, d = new(52, 52)
-    rounded_frame(d, 52, 52, INK, WOOD, WOOD_L, WALNUT, WALNUT_HI)
-    d.rectangle([2, 2, 49, 49], fill=(0, 0, 0, 0))
-    d.rectangle([1, 1, 50, 50], outline=WOOD)
-    d.rectangle([0, 0, 51, 51], outline=INK)
-    d.line([(2, 1), (49, 1)], fill=WOOD_L)
+    """64x64 portre için 68x68 çerçeve: ahşap kenar, koyu ceviz zemin."""
+    n = 68
+    im, d = new(n, n)
+    d.rectangle([0, 0, n - 1, n - 1], fill=INK)
+    d.rectangle([1, 1, n - 2, n - 2], fill=WOOD)
+    d.line([(1, 1), (n - 2, 1)], fill=WOOD_L)
+    d.line([(1, n - 2), (n - 2, n - 2)], fill=WOOD_D)
+    d.rectangle([2, 2, n - 3, n - 3], fill=INK)
+    d.rectangle([3, 3, n - 4, n - 4], fill=WALNUT_HI)
+    # zeminde hafif üst ışık
+    d.rectangle([3, 3, n - 4, 20], fill="#3f2f23")
     return im
 
 

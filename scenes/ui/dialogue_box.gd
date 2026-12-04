@@ -20,6 +20,8 @@ var _typed := 0.0
 
 var _close_btn: TextureButton
 var _tween: Tween
+var _portrait_box: Control
+var _portrait: TextureRect
 
 
 func _ready() -> void:
@@ -30,7 +32,66 @@ func _ready() -> void:
 	for c in panel.find_children("*", "Control", true, false):
 		(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.gui_input.connect(_on_panel_input)
+	_make_portrait()
 	_make_close_button()
+
+
+## Konuşanın portresi, metnin solunda (art/portraits/<id>.png).
+func _make_portrait() -> void:
+	var margin: Node = $Root/Panel/Margin
+	var vbox: Control = $Root/Panel/Margin/VBox
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.remove_child(vbox)
+	margin.add_child(row)
+
+	_portrait_box = Control.new()
+	_portrait_box.custom_minimum_size = Vector2(68, 68)
+	_portrait_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_portrait_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(_portrait_box)
+
+	var frame := TextureRect.new()
+	frame.texture = load("res://art/ui/portrait_frame.png")
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_portrait_box.add_child(frame)
+
+	_portrait = TextureRect.new()
+	_portrait.position = Vector2(2, 2)
+	_portrait.size = Vector2(64, 64)
+	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_portrait_box.add_child(_portrait)
+
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(vbox)
+	_portrait_box.hide()
+
+
+## Kimin portresi? "Defter" notları ve arama noktaları dedektifin kendisi.
+func _portrait_id(npc: Node, speaker: String) -> String:
+	if speaker == "Defter":
+		return "player"
+	if npc != null and npc.has_method("portrait_id"):
+		return npc.portrait_id()
+	return ""
+
+
+func _set_portrait(id: String) -> void:
+	var path := "res://art/portraits/%s.png" % id
+	if id != "" and ResourceLoader.exists(path):
+		_portrait.texture = load(path)
+		_portrait_box.show()
+	else:
+		_portrait.texture = null
+		_portrait_box.hide()
+
+
+## Testler için: gösterilen portrenin kimliği ("" = yok).
+func portrait_shown() -> String:
+	if not _portrait_box.visible or _portrait.texture == null:
+		return ""
+	return _portrait.texture.resource_path.get_file().get_basename()
 
 
 func _make_close_button() -> void:
@@ -73,6 +134,7 @@ func _slide_in() -> void:
 func start(npc: Node, speaker: String, lines: Array) -> void:
 	_npc = npc
 	name_label.text = speaker
+	_set_portrait(_portrait_id(npc, speaker))
 	_lines = lines if lines.size() > 0 else ["..."]
 	_index = 0
 	var was_active := _active

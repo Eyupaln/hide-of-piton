@@ -27,6 +27,7 @@ func _ready() -> void:
 	await _check_team()
 	await _check_radio_manual()
 	await _check_touch()
+	await _check_portraits()
 
 	print("\n=== SMOKE %s (%d hata) ===" % ["OK" if failures == 0 else "FAIL", failures])
 	get_tree().quit(0 if failures == 0 else 1)
@@ -577,6 +578,49 @@ func _check_touch() -> void:
 			_fail("Diyalog kutusunda dokunmayı yutan öğe: %s" % c.name)
 	box._close()
 	await get_tree().process_frame
+	ui.queue_free()
+	await get_tree().process_frame
+	gs.reset()
+
+
+## Diyalogda konuşanın portresi: 19 karakterin hepsinin portresi var,
+## NPC / ekip / Defter doğru portreyi gösterir.
+func _check_portraits() -> void:
+	var ids := ["player"]
+	for i in range(1, 13):
+		ids.append("npc_%02d" % i)
+	for i in range(1, 7):
+		ids.append("team_T%d" % i)
+	for id in ids:
+		var path := "res://art/portraits/%s.png" % id
+		if not ResourceLoader.exists(path):
+			_fail("Portre yok: %s" % path)
+		else:
+			var tex: Texture2D = load(path)
+			if tex.get_width() != 64 or tex.get_height() != 64:
+				_fail("Portre 64x64 değil: %s" % path)
+
+	gs.reset()
+	var ui: Node = load("res://scenes/ui/game_ui.tscn").instantiate()
+	add_child(ui)
+	var npc = load("res://scenes/npc/npc.tscn").instantiate()
+	npc.data_path = "res://data/npc_04.json"
+	add_child(npc)
+	var member := CharacterBody2D.new()
+	member.set_script(load("res://scenes/npc/team_member.gd"))
+	member.setup(_read_json("res://data/radio_T3.json"), Vector2(50, 50))
+	add_child(member)
+	await get_tree().process_frame
+	var box = get_tree().get_first_node_in_group("dialogue_box")
+	for c in [[npc, "Eylül · Çocuk", "npc_04"], [member, "Aysel · Veteriner", "team_T3"],
+			[npc, "Defter", "player"], [null, "Test", ""]]:
+		box.start(c[0], c[1], ["satır"])
+		if box.portrait_shown() != c[2]:
+			_fail("%s için portre '%s', beklenen '%s'" % [c[1], box.portrait_shown(), c[2]])
+		box._close()
+		await get_tree().process_frame
+	npc.queue_free()
+	member.queue_free()
 	ui.queue_free()
 	await get_tree().process_frame
 	gs.reset()

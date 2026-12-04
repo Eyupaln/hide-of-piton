@@ -24,3 +24,6 @@ __pycache__/
 
 # Derleme ciktisi (APK)
 build/
+
+# Gemini portre kaynaklari (2048px JPG, buyuk). Oyundakiler: art/portraits/
+oyuncularınportresi/

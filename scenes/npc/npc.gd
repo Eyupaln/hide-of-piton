@@ -242,3 +242,8 @@ func _play_dir(prefix: String, dir: String) -> void:
 	var name_ := prefix + ("right" if dir == "left" else dir)
 	if anim.animation != name_ or not anim.is_playing():
 		anim.play(name_)
+
+
+## Diyalog kutusundaki portre: art/portraits/npc_XX.png
+func portrait_id() -> String:
+	return _id()

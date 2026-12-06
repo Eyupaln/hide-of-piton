@@ -6,7 +6,7 @@ extends Node
 signal guesses_changed(left: int)
 signal clue_added(npc_id: String)
 
-const MAX_GUESSES := 3
+const MAX_GUESSES := 2
 const REQUIRED_CLUES := 5
 
 var collected_clues: Dictionary = {}   # npc_id -> clue metni
@@ -169,7 +169,7 @@ func _check_unlock() -> void:
 
 func try_guess(location: String) -> bool:
 	if location == correct_location:
-		EventBus.game_won.emit()
+		# Sera tahmini iç mekâna geçirir; zafer piton bulunduğunda ilan edilir.
 		return true
 	guesses_left -= 1
 	if not wrong_guesses.has(location):

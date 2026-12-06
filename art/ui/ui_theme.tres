@@ -1,90 +1,24 @@
-[gd_resource type="Theme" load_steps=14 format=3]
+[gd_resource type="Theme" format=3 uid="uid://bifyvll42m4sa"]
 
-[ext_resource type="Texture2D" path="res://art/ui/panel_wood.png" id="1_wood"]
-[ext_resource type="Texture2D" path="res://art/ui/panel_radio.png" id="2_radio"]
-[ext_resource type="Texture2D" path="res://art/ui/panel_paper.png" id="3_paper"]
-[ext_resource type="Texture2D" path="res://art/ui/btn_normal.png" id="4_bn"]
-[ext_resource type="Texture2D" path="res://art/ui/btn_hover.png" id="5_bh"]
-[ext_resource type="Texture2D" path="res://art/ui/btn_pressed.png" id="6_bp"]
-[ext_resource type="Texture2D" path="res://art/ui/btn_disabled.png" id="7_bd"]
-[ext_resource type="Texture2D" path="res://art/ui/btn_focus.png" id="8_bf"]
-
-[sub_resource type="StyleBoxTexture" id="sb_wood"]
-texture = ExtResource("1_wood")
-texture_margin_left = 6.0
-texture_margin_top = 6.0
-texture_margin_right = 6.0
-texture_margin_bottom = 6.0
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="sb_radio"]
-texture = ExtResource("2_radio")
-texture_margin_left = 6.0
-texture_margin_top = 6.0
-texture_margin_right = 6.0
-texture_margin_bottom = 6.0
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="sb_paper"]
-texture = ExtResource("3_paper")
-texture_margin_left = 6.0
-texture_margin_top = 6.0
-texture_margin_right = 6.0
-texture_margin_bottom = 6.0
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="sb_btn_normal"]
-texture = ExtResource("4_bn")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
-content_margin_left = 6.0
-content_margin_top = 2.0
-content_margin_right = 6.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="sb_btn_hover"]
-texture = ExtResource("5_bh")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
-content_margin_left = 6.0
-content_margin_top = 2.0
-content_margin_right = 6.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="sb_btn_pressed"]
-texture = ExtResource("6_bp")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
-content_margin_left = 6.0
-content_margin_top = 3.0
-content_margin_right = 6.0
-content_margin_bottom = 3.0
+[ext_resource type="Texture2D" uid="uid://c0y35sfvcjc5v" path="res://art/ui/panel_wood.png" id="1_wood"]
+[ext_resource type="Texture2D" uid="uid://5k50bdlbkjyj" path="res://art/ui/panel_radio.png" id="2_radio"]
+[ext_resource type="Texture2D" uid="uid://bupdenqko4u3u" path="res://art/ui/panel_paper.png" id="3_paper"]
+[ext_resource type="Texture2D" uid="uid://cu367kicjnx8" path="res://art/ui/btn_normal.png" id="4_bn"]
+[ext_resource type="Texture2D" uid="uid://cn871p6r7mir6" path="res://art/ui/btn_hover.png" id="5_bh"]
+[ext_resource type="Texture2D" uid="uid://cgnpnrmr24urb" path="res://art/ui/btn_pressed.png" id="6_bp"]
+[ext_resource type="Texture2D" uid="uid://dnaa6obhy20hm" path="res://art/ui/btn_disabled.png" id="7_bd"]
+[ext_resource type="Texture2D" uid="uid://16r27pajsamb" path="res://art/ui/btn_focus.png" id="8_bf"]
 
 [sub_resource type="StyleBoxTexture" id="sb_btn_disabled"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
 texture = ExtResource("7_bd")
 texture_margin_left = 4.0
 texture_margin_top = 4.0
 texture_margin_right = 4.0
 texture_margin_bottom = 4.0
-content_margin_left = 6.0
-content_margin_top = 2.0
-content_margin_right = 6.0
-content_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxTexture" id="sb_btn_focus"]
 texture = ExtResource("8_bf")
@@ -94,22 +28,88 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 draw_center = false
 
+[sub_resource type="StyleBoxTexture" id="sb_btn_hover"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+texture = ExtResource("5_bh")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_normal"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+texture = ExtResource("4_bn")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_pressed"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+texture = ExtResource("6_bp")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_wood"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("1_wood")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_paper"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("3_paper")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_radio"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_radio")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
 [resource]
 default_font_size = 10
-PanelContainer/styles/panel = SubResource("sb_wood")
 Button/colors/font_color = Color(0.953, 0.902, 0.784, 1)
+Button/colors/font_disabled_color = Color(0.65, 0.65, 0.65, 1)
+Button/colors/font_focus_color = Color(1, 0.92, 0.6, 1)
 Button/colors/font_hover_color = Color(1, 0.97, 0.88, 1)
 Button/colors/font_pressed_color = Color(0.85, 0.78, 0.65, 1)
-Button/colors/font_focus_color = Color(1, 0.92, 0.6, 1)
-Button/colors/font_disabled_color = Color(0.65, 0.65, 0.65, 1)
-Button/styles/normal = SubResource("sb_btn_normal")
-Button/styles/hover = SubResource("sb_btn_hover")
-Button/styles/pressed = SubResource("sb_btn_pressed")
 Button/styles/disabled = SubResource("sb_btn_disabled")
 Button/styles/focus = SubResource("sb_btn_focus")
+Button/styles/hover = SubResource("sb_btn_hover")
+Button/styles/normal = SubResource("sb_btn_normal")
+Button/styles/pressed = SubResource("sb_btn_pressed")
 Label/colors/font_color = Color(0.953, 0.902, 0.784, 1)
-RichTextLabel/colors/default_color = Color(0.953, 0.902, 0.784, 1)
-RadioPanel/base_type = &"PanelContainer"
-RadioPanel/styles/panel = SubResource("sb_radio")
+PanelContainer/styles/panel = SubResource("sb_wood")
 PaperPanel/base_type = &"PanelContainer"
 PaperPanel/styles/panel = SubResource("sb_paper")
+RadioPanel/base_type = &"PanelContainer"
+RadioPanel/styles/panel = SubResource("sb_radio")
+RichTextLabel/colors/default_color = Color(0.953, 0.902, 0.784, 1)

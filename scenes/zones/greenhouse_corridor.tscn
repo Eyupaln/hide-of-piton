@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cqflaeduo121v"]
+
+[ext_resource type="Script" uid="uid://drvtymx8igdpf" path="res://scenes/zones/greenhouse_corridor.gd" id="1_zone"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_ui.tscn" id="3_ui"]
+
+[node name="GreenhouseCorridor" type="Node2D" unique_id=530266194]
+script = ExtResource("1_zone")
+zone_title = "SERA KORİDORU"
+default_spawn = Vector2(280, 270)
+
+[node name="Player" parent="." unique_id=1953152468 instance=ExtResource("2_player")]
+position = Vector2(280, 270)
+
+[node name="GameUI" parent="." unique_id=234174200 instance=ExtResource("3_ui")]

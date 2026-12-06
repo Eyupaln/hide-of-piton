@@ -1,8 +1,14 @@
 """Gemini ile çizilen portrelerden oyun portreleri üretir.
 
 Kaynak:  oyuncularınportresi/*.jpg   (2048x2048, düz yeşil arka plan)
-Üretilen: art/portraits/<id>.png     (64x64, arka planı saydam)
+Üretilen: art/portraits/<id>.png     (192x192, arka planı saydam)
           art/portraits/_preview.png (hepsi bir arada, kontrol için)
+
+Portre oyunda 64x64 oyun pikselinlik kutuda gösterilir ama dosya 3 kat
+büyüktür (192). Telefon ekranı oyunu kesirli bir oranla büyütür (ör. 1604x720
+-> ~2.67x); 64'lük bir resmi en yakın komşu ile büyütmek eşit olmayan, bulanık
+pikseller verir. Bunun yerine dialogue_box.gd bu kutuda yumuşak süzgeç
+(LINEAR_WITH_MIPMAPS) kullanır: ekran daha keskin bir kaynağı küçültür.
 
 Kullanım:
     python tools/build_portraits.py
@@ -25,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "oyuncularınportresi"
 OUT = ROOT / "art" / "portraits"
 
-SIZE = 64          # oyundaki portre boyutu (oyun pikseli)
+SIZE = 192         # dosyadaki portre boyutu (oyunda 64x64 kutuya sığdırılır)
 WORK = 512         # maske bu çözünürlükte çıkarılır (JPG gürültüsü azalır)
 TOLERANCE = 40     # arka plan rengine uzaklık eşiği (RGB, öklid)
 ISLAND_MIN = 20    # içerideki yeşil adacık en az bu kadar piksel (512'lik resimde)
@@ -135,13 +141,18 @@ def remove_background(im: Image.Image) -> Image.Image:
 def build(src: Path) -> Image.Image:
     im = Image.open(src).convert("RGB").resize((WORK, WORK), Image.BOX)
     cut = remove_background(im)
-    # Önce alfa ile çarpılmış küçültme (kenarda yeşil/siyah sızmasın)
+    # Pillow RGBA küçültmeyi alfa ile çarpılmış yapar (kenarda yeşil/siyah sızmaz).
+    # Alfa yumuşak kalır: portre yumuşak süzgeçle gösterildiği için kenar
+    # kademeli değil, düzgün görünür. Yalnızca neredeyse saydam kırıntılar silinir.
     small = cut.resize((SIZE, SIZE), Image.LANCZOS, reducing_gap=3.0)
     sp = small.load()
     for y in range(SIZE):
         for x in range(SIZE):
             r, g, b, a = sp[x, y]
-            sp[x, y] = (r, g, b, 255 if a >= 128 else 0)   # piksel sanatı: net kenar
+            if a < 16:
+                sp[x, y] = (0, 0, 0, 0)
+            elif a > 239:
+                sp[x, y] = (r, g, b, 255)
     return small
 
 
@@ -158,13 +169,13 @@ def main() -> None:
         made.append(im)
         print(f"  {src.name} -> {char_id}.png")
 
-    # Kontrol sayfası: koyu zeminde 3x büyütülmüş
+    # Kontrol sayfası: koyu zeminde, dosyadaki boyutta
     cols = 7
     rows = (len(made) + cols - 1) // cols
     sheet = Image.new("RGBA", (cols * (SIZE + 4), rows * (SIZE + 4)), "#2e2219")
     for i, im in enumerate(made):
         sheet.alpha_composite(im, ((i % cols) * (SIZE + 4) + 2, (i // cols) * (SIZE + 4) + 2))
-    sheet.resize((sheet.width * 3, sheet.height * 3), Image.NEAREST).save(OUT / "_preview.png")
+    sheet.save(OUT / "_preview.png")
     print(f"{len(made)} portre -> {OUT}")
 
 

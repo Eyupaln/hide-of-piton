@@ -1,0 +1,4 @@
+Grass & Mud 16x16 tiles by josehzz
+License: CC0 1.0 Universal (Public Domain Dedication)
+http://creativecommons.org/publicdomain/zero/1.0/
+Included README.txt: "License (CC0)... Can be used for personal and commercial projects. Credit appreciated but not required."

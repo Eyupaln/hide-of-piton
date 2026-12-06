@@ -8,7 +8,7 @@ extends Area2D
 @export var requires_unlock := false
 @export var label_text := "→"
 @export var locked_message := "Kapı kilitli. Önce 5 doğru ipucu toplamalısın."
-@export var point_left := false
+@export_enum("right", "down", "left", "up") var direction := "right"
 
 var _inside := false
 
@@ -35,7 +35,8 @@ func _build_visual() -> void:
 	var n := Node2D.new()
 	n.name = "Visual"
 	n.z_index = int(global_position.y)
-	n.scale.x = -1.0 if point_left else 1.0
+	n.rotation = -PI * 0.5 if direction == "up" else PI * 0.5 if direction == "down" else 0.0
+	n.scale.x = -1.0 if direction == "left" else 1.0
 	add_child(n)
 
 	var arrow := Polygon2D.new()

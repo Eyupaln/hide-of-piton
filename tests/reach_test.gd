@@ -10,6 +10,8 @@ const ZONES := [
 	"res://scenes/zones/zone_cafe.tscn",
 	"res://scenes/zones/zone_animals.tscn",
 	"res://scenes/zones/zone_backyard.tscn",
+	"res://scenes/zones/greenhouse_interior.tscn",
+	"res://scenes/zones/greenhouse_corridor.tscn",
 ]
 const STEP := 6.0
 const BODY := Vector2(10, 8)
@@ -49,8 +51,14 @@ func _check_zone(path: String) -> void:
 		return not space.intersect_shape(q, 1).is_empty()
 
 	var solids := zone.get_node_or_null("Solids")
-	if solids == null or solids.get_child_count() < 10:
-		_fail("%s: engel (Solids) bulunamadı" % path)
+	var minimum_solids := 10
+	if path in [
+			"res://scenes/zones/greenhouse_interior.tscn",
+			"res://scenes/zones/greenhouse_corridor.tscn",
+	]:
+		minimum_solids = 6
+	if solids == null or solids.get_child_count() < minimum_solids:
+		_fail("%s: Solids içinde en az %d engel bekleniyordu" % [path, minimum_solids])
 
 	if blocked.call(start):
 		_fail("%s: doğuş noktası engelin içinde %s" % [path, start])
@@ -77,7 +85,8 @@ func _check_zone(path: String) -> void:
 
 	var targets := []
 	for n in zone.get_children():
-		if n.is_in_group("npc") or n.is_in_group("team") or n.is_in_group("zone_exit") or n.is_in_group("search_spot"):
+		if n.is_in_group("npc") or n.is_in_group("team") or n.is_in_group("zone_exit") \
+				or n.is_in_group("search_spot") or n.is_in_group("python_discovery"):
 			targets.append(n)
 	for t in targets:
 		if not _reachable(seen, t.global_position, 22.0):

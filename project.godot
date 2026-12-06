@@ -16,9 +16,9 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Kayıp Piton: Hayvanat Bahçesi Dedektifi"
 config/description="Top-down 2D dedektif oyunu. Hayvanat bahçesinden kaçan pitonu bul."
-run/main_scene="res://scenes/zones/zone_entrance.tscn"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+run/main_scene="res://scenes/ui/title_screen.tscn"
 config/quit_on_go_back=false
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.png"
 
 [autoload]
@@ -29,6 +29,8 @@ Controls="*res://autoload/controls.gd"
 MiniGames="*res://autoload/mini_games.gd"
 Radio="*res://autoload/radio.gd"
 ZoneManager="*res://autoload/zone_manager.gd"
+Sfx="*res://autoload/sfx.gd"
+Music="*res://autoload/music.gd"
 
 [display]
 
@@ -46,10 +48,9 @@ theme/custom="res://art/ui/ui_theme.tres"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-
-textures/canvas_textures/default_texture_filter=0
 textures/vram_compression/import_etc2_astc=true
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true

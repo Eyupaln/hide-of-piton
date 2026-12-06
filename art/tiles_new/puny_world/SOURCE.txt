@@ -1,0 +1,6 @@
+Pack: 16x16 Puny World tileset
+URL: https://opengameart.org/content/16x16-puny-world-tileset
+Direct file: https://opengameart.org/sites/default/files/punyworld-overworld-tileset_0.png
+Author: Shade
+License: CC0
+Downloaded: 2026-12-05

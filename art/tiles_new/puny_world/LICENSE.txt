@@ -1,0 +1,5 @@
+Puny World tileset (punyworld-overworld-tileset_0.png)
+Author: Shade
+License: CC0 1.0 Universal (Public Domain Dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+Source listing on OpenGameArt says: License(s): CC0. Page displays "LICENSE (CC0)".

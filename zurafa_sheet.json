@@ -1,0 +1,41 @@
+{
+  "image": "zurafa_sheet.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frameCount": 12,
+  "columns": 12,
+  "rows": 1,
+  "pivot": {
+    "x": 32,
+    "y": 59,
+    "note": "ayaklarin alt orta noktasi (zemin)"
+  },
+  "animations": {
+    "idle": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 10,
+      "loop": true
+    }
+  },
+  "facing": "right",
+  "note": "Sola yurumek icin yatay cevirin (flip_h)."
+}

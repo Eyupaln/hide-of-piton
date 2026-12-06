@@ -1,0 +1,7 @@
+Pack: Grass & Mud 16x16 Tiles
+URL: https://opengameart.org/content/grassmud-16x16-tiles
+Direct archive: https://opengameart.org/sites/default/files/Grass%26Mud.zip
+Author: josehzz
+License: CC0
+Used file: Grass&Mud_Compact.png (96x96). Animated .gif/.aseprite not extracted.
+Downloaded: 2026-12-05

@@ -2,6 +2,8 @@ extends CanvasLayer
 
 ## Oyun sonu ekranı: kazandın / kaybettin + dedektif raporu + yeniden başlat.
 
+const START_SCENE := "res://scenes/zones/zone_entrance.tscn"
+
 var _root: Control
 var _title: Label
 var _text: Label
@@ -114,4 +116,6 @@ func _restart() -> void:
 	ZoneManager.reset()
 	GameState.ui_blocking = false
 	_root.hide()
-	get_tree().reload_current_scene()
+	var error := get_tree().change_scene_to_file(START_SCENE)
+	if error != OK:
+		push_error("Başlangıç bölgesi açılamadı: %s" % START_SCENE)

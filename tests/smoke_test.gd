@@ -204,6 +204,22 @@ func _check_zones() -> void:
 		elif player.global_position.distance_to(zone.default_spawn) > 1.0:
 			_fail("%s: oyuncu doğuş noktasında değil" % path)
 
+		if path == "res://scenes/zones/zone_cafe.tscn":
+			var chair_count := 0
+			var bench_count := 0
+			for candidate in zone.find_children("*", "Sprite2D", true, false):
+				var sprite := candidate as Sprite2D
+				if sprite == null or sprite.texture == null:
+					continue
+				match sprite.texture.resource_path.get_file():
+					"chair.png":
+						chair_count += 1
+					"bench.png":
+						bench_count += 1
+			if chair_count != 0 or bench_count == 0:
+				_fail("Kafede sandalye kalmamali, bank dokusu bekleniyordu; sandalye=%d, bank=%d"
+						% [chair_count, bench_count])
+
 		zone.queue_free()
 		await get_tree().process_frame
 
@@ -228,8 +244,8 @@ func _check_backyard_lock() -> void:
 
 
 
-## Final: arama noktası ilk E'de onay ister, ikincide tahmin eder.
-## Yanlış yer 1 hak düşürür ve kapanır; sera oyunu kazandırır.
+## Final: yanlış arama hak düşürür; doğru sera tahmini iç mekânı keşfettirir,
+## fakat oyun yalnızca koridorun sonundaki piton bulununca kazanılır.
 func _check_final_search() -> void:
 	gs.reset()
 	gs.backyard_unlocked = true
@@ -242,10 +258,6 @@ func _check_final_search() -> void:
 	wrong.set_script(spot_script)
 	wrong.location = "kaya_havuzu"
 	add_child(wrong)
-	var right: Area2D = Area2D.new()
-	right.set_script(spot_script)
-	right.location = "sera"
-	add_child(right)
 	await get_tree().process_frame
 
 	wrong.interact()   # onay
@@ -259,14 +271,16 @@ func _check_final_search() -> void:
 	if gs.guesses_left != gs.MAX_GUESSES - 1:
 		_fail("Aynı yanlış yer ikinci kez denenebildi")
 
-	right.interact()
-	right.interact()
-	if not won[0]:
-		_fail("Serada arama oyunu kazandırmadı")
+	var guesses_before: int = gs.guesses_left
+	if not gs.try_guess("sera"):
+		_fail("Doğru sera tahmini kabul edilmedi")
+	if gs.guesses_left != guesses_before:
+		_fail("Doğru sera tahmini hak düşürdü")
+	if won[0]:
+		_fail("Doğru sera tahmini oyunu piton bulunmadan bitirdi")
 
 	get_node("/root/EventBus").game_won.disconnect(on_won)
 	wrong.queue_free()
-	right.queue_free()
 	gs.reset()
 
 
@@ -598,8 +612,8 @@ func _check_portraits() -> void:
 			_fail("Portre yok: %s" % path)
 		else:
 			var tex: Texture2D = load(path)
-			if tex.get_width() != 64 or tex.get_height() != 64:
-				_fail("Portre 64x64 değil: %s" % path)
+			if tex.get_width() != 192 or tex.get_height() != 192:
+				_fail("Portre 192x192 değil: %s" % path)
 
 	gs.reset()
 	var ui: Node = load("res://scenes/ui/game_ui.tscn").instantiate()

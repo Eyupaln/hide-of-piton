@@ -2,8 +2,11 @@ extends Area2D
 
 ## Final tahmin noktası: sera, kafe arkası, kaya havuzu.
 ## Arka bahçe kapısı açılınca belirir. Oyuncu yaklaşıp E'ye basar, onaylamak için
-## bir kez daha basar; tahmin GameState.try_guess ile yapılır.
+## bir kez daha basar; doğru sera tahmini iç mekâna geçirir.
 ## Yanlışsa bir hak gider ve bu nokta kapanır (aynı yer iki kez denenmez).
+
+const GREENHOUSE_INTERIOR := "res://scenes/zones/greenhouse_interior.tscn"
+const GREENHOUSE_ENTRY := Vector2(480, 450)
 
 @export var location := "sera"
 @export var title := "Sera"
@@ -95,7 +98,8 @@ func interact() -> void:
 	_armed = false
 	var found := GameState.try_guess(location)
 	if found:
-		return  # Oyun sonu ekranı EventBus.game_won ile açılır.
+		ZoneManager.change_zone(GREENHOUSE_INTERIOR, GREENHOUSE_ENTRY)
+		return
 	_done = true
 	_update_visible()
 	if box and GameState.guesses_left > 0:

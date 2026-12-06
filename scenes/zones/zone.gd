@@ -13,6 +13,10 @@ extends Node2D
 @onready var player: CharacterBody2D = $Player
 
 
+## 1.0 = eski görünüm (480x270 oyun pikseli); 1.25 = 384x216 görünür alan.
+const CAMERA_ZOOM := 1.25
+
+
 func _ready() -> void:
 	var spawn := ZoneManager.consume_spawn(default_spawn)
 	player.global_position = spawn
@@ -23,12 +27,46 @@ func _ready() -> void:
 		cam.limit_top = 0
 		cam.limit_right = int(map_size.x)
 		cam.limit_bottom = int(map_size.y)
-		# Oyuncu ekranın altına yakın dursun: üstteki evler ve gökyüzü görünsün.
-		cam.offset = Vector2(0, -60)
+		# Kamera oyuncuya biraz yakın (karakterler ve hayvanlar daha büyük görünür).
+		cam.zoom = Vector2(CAMERA_ZOOM, CAMERA_ZOOM)
+		# Oyuncu ekranın ortasının biraz altında dursun: üstteki evler görünsün.
+		cam.offset = Vector2(0, -36)
 
+	_add_ambient_light()
+	_add_outer_ground()
 	_build()
 	_spawn_team()
 	EventBus.zone_entered.emit(zone_title)
+
+
+## Bölgeye sıcak bir ortam ışığı verir. Renk 1.0'a yakın olduğu için
+## görünüm neredeyse aynı kalır; sadece zemin ve dekor biraz sıcak tonlanır.
+## Kapatmak için AMBIENT_COLOR'ı Color(1, 1, 1) yap.
+const AMBIENT_COLOR := Color(1.0, 0.96, 0.88)
+
+
+## Telefonda ekran oranı farklı olunca (stretch aspect "expand") kamera harita
+## sınırının dışını da gösterir; orada Godot'un varsayılan gri arka planı çıkardı.
+## Haritanın dışını çim renginde geniş bir zeminle kapatır.
+const OUTER_GROUND_COLOR := Color(0.37, 0.75, 0.29)
+
+
+func _add_outer_ground() -> void:
+	var rect := ColorRect.new()
+	rect.name = "OuterGround"
+	rect.color = OUTER_GROUND_COLOR
+	rect.position = Vector2(-4000, -4000)
+	rect.size = Vector2(9000, 9000)
+	rect.z_index = -4096
+	add_child(rect)
+	move_child(rect, 0)
+
+
+func _add_ambient_light() -> void:
+	var mod := CanvasModulate.new()
+	mod.name = "AmbientLight"
+	mod.color = AMBIENT_COLOR
+	add_child(mod)
 
 
 ## Telsiz ekibinden bu bölgede duranlar (data/radio_TX.json -> "field").
@@ -78,7 +116,7 @@ func add_search_spot(pos: Vector2, location: String, title: String) -> Area2D:
 	return spot
 
 
-func add_exit(center: Vector2, size: Vector2, target: String, spawn: Vector2, label: String, locked := false, point_left := false) -> Area2D:
+func add_exit(center: Vector2, size: Vector2, target: String, spawn: Vector2, label: String, locked := false, direction := "right") -> Area2D:
 	var area := Area2D.new()
 	area.set_script(load("res://scenes/zones/zone_exit.gd"))
 	area.position = center
@@ -86,7 +124,7 @@ func add_exit(center: Vector2, size: Vector2, target: String, spawn: Vector2, la
 	area.spawn_position = spawn
 	area.label_text = label
 	area.requires_unlock = locked
-	area.point_left = point_left
+	area.direction = direction
 
 	var col := CollisionShape2D.new()
 	var shape := RectangleShape2D.new()

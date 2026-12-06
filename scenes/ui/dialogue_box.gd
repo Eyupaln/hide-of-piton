@@ -32,6 +32,8 @@ var _close_btn: TextureButton
 var _tween: Tween
 var _portrait_box: Control
 var _portrait: TextureRect
+var _portrait_id_now := ""
+var _portrait_cache: Dictionary = {}
 
 
 func _ready() -> void:
@@ -47,16 +49,18 @@ func _ready() -> void:
 	_make_blip()
 
 
-## Kısa, yumuşak kare dalga "bip" (ses dosyası gerekmez, kodla üretilir).
+## Kısa, yumuşak "bip": sinüs dalgası, yumuşak giriş ve çıkış (ses dosyası gerekmez).
+## Eski kare dalga sert ve tiz çıkıyordu; sinüs daha temiz duyulur.
 func _make_blip() -> void:
 	var rate := 22050
-	var length := int(rate * 0.045)
+	var length := int(rate * 0.06)
 	var data := PackedByteArray()
 	data.resize(length * 2)
 	for i in length:
 		var t := float(i) / rate
-		var env := (1.0 - float(i) / length) ** 2       # hızla sönen
-		var v := (1.0 if fmod(t * 520.0, 1.0) < 0.5 else -1.0) * env * 0.35
+		var fade := minf(float(i) / (rate * 0.008), 1.0)      # tık sesini önler
+		var env := fade * (1.0 - float(i) / length) ** 2        # hızla sönen
+		var v := sin(TAU * 620.0 * t) * env * 0.4
 		data.encode_s16(i * 2, int(v * 32767.0))
 	var wav := AudioStreamWAV.new()
 	wav.format = AudioStreamWAV.FORMAT_16_BITS
@@ -95,7 +99,12 @@ func _make_portrait() -> void:
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_portrait_box.add_child(frame)
 
+	# Portre 192x192 kaynaktan hafif pikselli görünüm için 48x48'e küçültülür;
+	# 64x64 kutuda yumuşak ölçeklenerek telefonlarda düzensiz bloklar önlenir.
 	_portrait = TextureRect.new()
+	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_portrait.position = Vector2(2, 2)
 	_portrait.size = Vector2(64, 64)
 	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -118,18 +127,32 @@ func _portrait_id(npc: Node, speaker: String) -> String:
 func _set_portrait(id: String) -> void:
 	var path := "res://art/portraits/%s.png" % id
 	if id != "" and ResourceLoader.exists(path):
-		_portrait.texture = load(path)
+		_portrait.texture = _pixel_portrait(id, path)
+		_portrait_id_now = id
 		_portrait_box.show()
 	else:
 		_portrait.texture = null
+		_portrait_id_now = ""
 		_portrait_box.hide()
+
+
+## 192 px portreyi 48 px'e Lanczos ile küçültür;
+## sonuç önbelleğe alınır.
+func _pixel_portrait(id: String, path: String) -> Texture2D:
+	if _portrait_cache.has(id):
+		return _portrait_cache[id]
+	var img: Image = (load(path) as Texture2D).get_image()
+	img.resize(48, 48, Image.INTERPOLATE_LANCZOS)
+	var tex := ImageTexture.create_from_image(img)
+	_portrait_cache[id] = tex
+	return tex
 
 
 ## Testler için: gösterilen portrenin kimliği ("" = yok).
 func portrait_shown() -> String:
 	if not _portrait_box.visible or _portrait.texture == null:
 		return ""
-	return _portrait.texture.resource_path.get_file().get_basename()
+	return _portrait_id_now
 
 
 func _make_close_button() -> void:
@@ -220,8 +243,6 @@ func _process(delta: float) -> void:
 		var c := _plain[i] if i < _plain.length() else ""
 		_wait += 1.0 / CPS + _pause_after(i)
 		_sound(c)
-	# Konuşurken portre hafifçe zıplar
-	_portrait.position.y = 1.0 if int(_clock * 8.0) % 2 == 0 else 2.0
 
 
 ## Noktalamadan sonra kısa bekleme; "09:00", "3.5" ya da "..." ortasında beklemez.
@@ -241,6 +262,10 @@ func _sound(c: String) -> void:
 		return
 	_last_blip = _clock
 	_blip.pitch_scale = _voice_pitch(name_label.text) * randf_range(0.96, 1.04)
+	var sfx := get_node_or_null("/root/Sfx")
+	var kenney_blip: AudioStream = sfx.blip() if sfx != null else null
+	if kenney_blip != null:
+		_blip.stream = kenney_blip
 	_blip.play()
 
 

@@ -149,9 +149,11 @@ def penguin(f: int) -> Image.Image:
 
 # ---------------------------------------------------------------- maymun
 def monkey(f: int) -> Image.Image:
-    cv = Canvas(20, 20)
+    # Zıplama yukarı taşıyor; tepe kırpılmasın diye çizim 3 px aşağı alındı,
+    # tuval 22 px yüksek (eski 20 px'te kafa yarım kalıyordu).
+    cv = Canvas(20, 22)
     fur, face = (128, 82, 52, 255), (232, 192, 150, 255)
-    hop = (0, -2, -3, -1)[f]
+    hop = 3 + (0, -2, -3, -1)[f]
     cv.line([(5, 14 + hop), (2, 11 + hop), (2, 7 + hop), (4, 6 + hop)], fur, r=0.6)  # kıvrık kuyruk
     cv.rect(7, 16 + hop, 8, 18 + hop, tone(fur, 0.85))                  # bacaklar
     cv.rect(11, 16 + hop, 12, 18 + hop, tone(fur, 0.85))

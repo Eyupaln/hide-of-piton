@@ -27,6 +27,7 @@ build/
 
 # Gemini portre kaynaklari (2048px JPG, buyuk). Oyundakiler: art/portraits/
 oyuncularınportresi/
+geminiapikey.txt
 
 # Araçların kontrol resimleri (oyuna girmez)
 art/_*_preview.png

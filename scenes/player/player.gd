@@ -17,7 +17,11 @@ func _ready() -> void:
 	add_to_group("player")
 
 
-func _physics_process(_delta: float) -> void:
+const STEP_INTERVAL := 0.34
+var _step_t := 0.0
+
+
+func _physics_process(delta: float) -> void:
 	z_index = int(position.y)
 
 	if GameState.ui_blocking:
@@ -33,8 +37,19 @@ func _physics_process(_delta: float) -> void:
 	if dir.length_squared() > 0.01:
 		_facing = _direction_name(dir)
 		_play_dir("walk_", _facing)
+		_update_footsteps(delta)
 	else:
 		_play_dir("idle_", _facing)
+		_step_t = 0.0
+
+
+## Yürürken, altındaki zemine göre (toprak ya da çim) adım sesi.
+func _update_footsteps(delta: float) -> void:
+	_step_t -= delta
+	if _step_t > 0.0:
+		return
+	_step_t = STEP_INTERVAL
+	Sfx.play("step_" + ZoneProps.surface_at(global_position))
 
 
 func _direction_name(v: Vector2) -> String:

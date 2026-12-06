@@ -1,0 +1,7 @@
+Pack: Top Down Assets Pack (Ishtar Pixels)
+URL: https://opengameart.org/content/top-down-asset-pack-10
+Direct archive: https://opengameart.org/sites/default/files/ishtar-pixels-top-down-pack-1.1.zip
+Author: IshtarPixels (Ishtar Pixels)
+License: CC0
+Used file: top-down-pack-1/TopDownPack_1.png (spritesheet). Individual "Slice N.png" files and the .aseprite source were not extracted.
+Downloaded: 2026-12-05

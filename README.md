@@ -39,12 +39,23 @@ KayipPiton/
 
 ## Karakter görselleri
 
-`art/characters/` içindeki 13 karakter Sunnyside World paketinden üretilir:
+`art/characters/` içindeki karakter sayfaları Sunnyside World paketinden üretilir.
+Tüm görselleri tek komutla yeniden kurmak için (sıra önemlidir, betik bunu yönetir):
 
 ```powershell
-# krita-mcp venv'inde aseprite-reader + Pillow gerekir
-C:\Users\eypal\krita-mcp\.venv\Scripts\python.exe tools\build_character_sheets.py
+python tools\build_all_art.py --dry-run   # planı gösterir
+python tools\build_all_art.py --all       # temel + portre + arayüz + karakter sayfaları
 ```
+
+Karakter sayfaları (`build_character_sheets.py`) `aseprite-reader` ve Pillow gerektirir.
+Bunu kuran Python'un yolunu ortam değişkeni olarak verin; yolu koda gömmeyin:
+
+```powershell
+$env:KAYIP_KRITA_PY = "C:\yol\.venv\Scripts\python.exe"
+python tools\build_all_art.py --all
+```
+
+`KAYIP_KRITA_PY` tanımlı değilse karakter adımı atlanır, diğerleri kurulur.
 
 | Dosya | İçerik |
 | --- | --- |
@@ -56,6 +67,17 @@ Kaynak `.aseprite` dosyası: `assets/sunnyside/` (lisans nedeniyle git'e eklenme
 Karakterler aynı gövdeden ten/gömlek/saç rengi değiştirilerek üretilir; oyun içinde
 `npc_XX.json` id'si ile eşleşir.
 
+## Testler
+
+Godot 4.x kurulu ve PATH'teyken:
+
+```powershell
+godot --headless --path . tests\smoke_test.tscn
+godot --headless --path . tests\zone_flow_test.tscn
+godot --headless --path . tests\reach_test.tscn
+godot --headless --path . tests\e2e_flow_test.tscn
+```
+
 ## Durum
 
 - [x] Klasör iskeleti ve autoload'lar (GameState, EventBus, Controls, MiniGames, Radio)
@@ -66,9 +88,11 @@ Karakterler aynı gövdeden ten/gömlek/saç rengi değiştirilerek üretilir; o
 - [x] Defter UI (Tab): bölgeye göre 12 NPC, ipuçları, final tahmini
 - [x] Karakter sprite'ları + yön animasyonları (13 karakter, 4 yön)
 - [x] Oyun sonu ekranı (kazandın/kaybettin + yeniden başlat)
-- [x] Smoke test: `tests/smoke_test.tscn`
-- [ ] 4 bölgenin haritaları ve bölgeler arası geçiş
-- [ ] Ses efektleri / müzik
+- [x] Headless testler: smoke, bölge akışı, erişilebilirlik ve uçtan uca oynanış (`tests/`)
+- [x] 4 bölge sahnesi (giriş, kafe, hayvanlar, arka bahçe) + bölgeler arası geçiş (`scenes/zones/`)
+- [ ] Ses efektleri / müzik (`audio/` şu an boş)
+- [ ] Portre netliği (telefonda bulanık, bkz. `tools/build_portraits.py`)
+- [ ] Telsiz sesli konuşma (şimdilik yalnızca metin)
 
 ## Lisans / kaynaklar
 
